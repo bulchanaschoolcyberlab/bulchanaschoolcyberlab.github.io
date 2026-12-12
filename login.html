@@ -7,923 +7,194 @@
 <meta name="theme-color" content="#102747">
 <meta name="description" content="Log in to your Ethio American Language Center student account.">
 <title>Login | Ethio American Language Center</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --navy:#102747;
-  --deep:#091a30;
-  --blue:#1765c1;
-  --light:#eaf3ff;
-  --text:#26364a;
-  --muted:#718096;
-  --border:#e3eaf2;
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  background:#f6f9fd;
-  line-height:1.6;
-}
-
-a { text-decoration:none; }
-
-.container {
-  width:min(1120px,90%);
-  margin:auto;
-}
-
-/* TOP BAR */
-.topbar {
-  background:var(--deep);
-  color:#dbe8f7;
-  padding:8px 0;
-  font-size:12px;
-}
-
-.topbar-content {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-/* HEADER */
-header {
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:100;
-  box-shadow:0 3px 18px rgba(9,26,48,.07);
-}
-
-.nav {
-  min-height:78px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.logo {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo-mark {
-  width:45px;
-  height:45px;
-  background:var(--blue);
-  color:white;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  font-size:25px;
-  font-weight:800;
-}
-
-.logo-text strong {
-  display:block;
-  color:var(--navy);
-  font-family:'Manrope';
-  font-size:15px;
-}
-
-.logo-text span {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1.5px;
-}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:25px;
-  font-size:14px;
-  font-weight:600;
-}
-
-.nav-links a {
-  color:var(--navy);
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color:var(--blue);
-}
-
-.nav-links .login {
-  border:1px solid var(--blue);
-  color:var(--blue);
-  padding:10px 18px;
-  border-radius:7px;
-}
-
-.nav-links .register {
-  background:var(--blue);
-  color:white;
-  padding:11px 18px;
-  border-radius:7px;
-}
-
-.menu-btn {
-  display:none;
-  background:none;
-  border:0;
-  font-size:27px;
-  color:var(--navy);
-  cursor:pointer;
-}
-
-/* HERO */
-.hero {
-  background:linear-gradient(120deg,#091a30,#174c87);
-  padding:55px 0;
-  text-align:center;
-  color:white;
-}
-
-.eyebrow {
-  color:#9cc9ff;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  margin-bottom:12px;
-}
-
-.hero h1 {
-  color:white;
-  font-family:'Manrope';
-  font-size:clamp(32px,5vw,45px);
-  margin-bottom:10px;
-}
-
-.hero p {
-  color:#d4e4f8;
-  max-width:600px;
-  margin:auto;
-}
-
-/* MAIN CONTENT */
-.main-section {
-  padding:55px 0 80px;
-}
-
-.content-wrap {
-  max-width:650px;
-  margin:auto;
-}
-
-.card {
-  background:white;
-  padding:35px;
-  border-radius:15px;
-  box-shadow:0 8px 35px rgba(16,39,71,.06);
-}
-
-.card h2 {
-  color:var(--navy);
-  font-family:'Manrope';
-  font-size:25px;
-  margin-bottom:8px;
-}
-
-.card-description {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:25px;
-}
-
-/* LOGIN FORM */
-.form-group {
-  margin-bottom:19px;
-}
-
-.form-group label {
-  display:block;
-  color:var(--navy);
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.form-group input {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  outline:none;
-  font-family:inherit;
-  font-size:14px;
-  color:var(--text);
-  background:white;
-}
-
-.form-group input:focus {
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(23,101,193,.09);
-}
-
-.password-wrap {
-  position:relative;
-}
-
-.password-wrap input {
-  padding-right:65px;
-}
-
-.toggle-password {
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:none;
-  color:var(--blue);
-  cursor:pointer;
-  font-size:12px;
-  font-weight:700;
-}
-
-.submit-btn {
-  width:100%;
-  border:0;
-  background:var(--blue);
-  color:white;
-  padding:15px;
-  border-radius:8px;
-  font-family:inherit;
-  font-size:15px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.submit-btn:hover {
-  background:#1053a3;
-}
-
-.submit-btn:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.message {
-  display:none;
-  padding:13px;
-  border-radius:8px;
-  font-size:13px;
-  margin-bottom:18px;
-  overflow-wrap:anywhere;
-}
-
-.message.success {
-  display:block;
-  background:#e8f7ee;
-  color:#176b39;
-  border:1px solid #b8e5c8;
-}
-
-.message.error {
-  display:block;
-  background:#fff0f0;
-  color:#a52b2b;
-  border:1px solid #f2c5c5;
-}
-
-.register-note {
-  text-align:center;
-  margin-top:22px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.register-note a {
-  color:var(--blue);
-  font-weight:700;
-}
-
-/* PAYMENT INFORMATION */
-.payment-card {
-  margin-top:25px;
-  background:white;
-  padding:30px;
-  border-radius:15px;
-  box-shadow:0 8px 35px rgba(16,39,71,.06);
-}
-
-.payment-heading {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:10px;
-}
-
-.payment-icon {
-  width:45px;
-  height:45px;
-  display:grid;
-  place-items:center;
-  background:var(--light);
-  border-radius:11px;
-  font-size:22px;
-}
-
-.payment-heading h2 {
-  color:var(--navy);
-  font-family:'Manrope';
-  font-size:21px;
-}
-
-.payment-intro {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:22px;
-}
-
-.payment-status {
-  padding:13px;
-  background:#f2f6fc;
-  color:#52657d;
-  border-radius:8px;
-  font-size:13px;
-}
-
-.payment-details {
-  display:none;
-}
-
-.payment-row {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-  font-size:13px;
-}
-
-.payment-row:last-child {
-  border-bottom:none;
-}
-
-.payment-row span:first-child {
-  color:var(--muted);
-  flex-shrink:0;
-}
-
-.payment-row strong {
-  color:var(--navy);
-  text-align:right;
-  overflow-wrap:anywhere;
-}
-
-.fee-box {
-  background:var(--light);
-  padding:17px;
-  border-radius:9px;
-  margin-top:18px;
-}
-
-.fee-box p {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.fee-box strong {
-  display:block;
-  color:var(--blue);
-  font-family:'Manrope';
-  font-size:23px;
-  margin-top:4px;
-}
-
-.instructions {
-  background:#f7faff;
-  padding:15px;
-  border-radius:9px;
-  margin-top:17px;
-}
-
-.instructions h3 {
-  color:var(--navy);
-  font-size:14px;
-  margin-bottom:7px;
-}
-
-.instructions p {
-  color:var(--muted);
-  font-size:13px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.payment-note {
-  margin-top:17px;
-  font-size:12px;
-  color:var(--muted);
-}
-
-/* FOOTER */
-footer {
-  background:var(--deep);
-  color:#c7d8ed;
-  padding:40px 0 20px;
-}
-
-.footer-content {
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-
-.footer-content h3 {
-  color:white;
-  font-size:18px;
-  margin-bottom:8px;
-}
-
-.footer-content p {
-  color:#aebfd3;
-  font-size:13px;
-}
-
-.footer-content a {
-  color:#c7d8ed;
-  font-size:13px;
-}
-
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,.13);
-  padding-top:20px;
-  text-align:center;
-  color:#91a5bc;
-  font-size:12px;
-}
-
-/* MOBILE */
-@media(max-width:850px) {
-  .menu-btn { display:block; }
-
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:78px;
-    left:0;
-    width:100%;
-    background:white;
-    padding:25px 5%;
-    flex-direction:column;
-    align-items:stretch;
-    gap:18px;
-    box-shadow:0 12px 20px rgba(0,0,0,.08);
-  }
-
-  .nav-links.show { display:flex; }
-
-  .nav-links a { padding:8px 0; }
-
-  .nav-links .login,
-  .nav-links .register {
-    text-align:center;
-  }
-}
-
-@media(max-width:550px) {
-  .topbar-content {
-    justify-content:center;
-    text-align:center;
-  }
-
-  .card,
-  .payment-card {
-    padding:24px 20px;
-  }
-
-  .main-section { padding:40px 0 60px; }
-
-  .hero { padding:45px 0; }
-
-  .logo-text strong { font-size:13px; }
-
-  .payment-row {
-    flex-direction:column;
-    gap:3px;
-  }
-
-  .payment-row strong { text-align:left; }
+:root{--navy:#102747;--deep:#091a30;--blue:#1765c1;--light:#eaf3ff;--text:#26364a;--muted:#718096;--border:#e3eaf2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#f6f9fd;line-height:1.6}
+a{text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+.topbar{background:var(--deep);color:#dbe8f7;padding:8px 0;font-size:12px}
+.topbar-content{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{background:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 18px rgba(9,26,48,.07)}
+.nav{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:45px;height:45px;background:var(--blue);color:white;display:grid;place-items:center;border-radius:12px;font-size:25px;font-weight:800}
+.logo-text strong{display:block;color:var(--navy);font-family:'Manrope';font-size:15px}
+.logo-text span{color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:600}
+.nav-links a{color:var(--navy)}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-links .login{border:1px solid var(--blue);color:var(--blue);padding:10px 18px;border-radius:7px}
+.nav-links .register{background:var(--blue);color:white;padding:11px 18px;border-radius:7px}
+.menu-btn{display:none;background:none;border:0;font-size:27px;color:var(--navy);cursor:pointer}
+.hero{background:linear-gradient(120deg,#091a30,#174c87);padding:55px 0;text-align:center;color:white}
+.eyebrow{color:#9cc9ff;font-size:12px;font-weight:700;letter-spacing:3px;margin-bottom:12px}
+.hero h1{color:white;font-family:'Manrope';font-size:clamp(32px,5vw,45px);margin-bottom:10px}
+.hero p{color:#d4e4f8;max-width:600px;margin:auto}
+.main-section{padding:55px 0 80px}
+.content-wrap{max-width:650px;margin:auto}
+.card{background:white;padding:35px;border-radius:15px;box-shadow:0 8px 35px rgba(16,39,71,.06)}
+.card h2{color:var(--navy);font-family:'Manrope';font-size:25px;margin-bottom:8px}
+.card-description{color:var(--muted);font-size:14px;margin-bottom:25px}
+.form-group{margin-bottom:19px}
+.form-group label{display:block;color:var(--navy);font-size:13px;font-weight:700;margin-bottom:7px}
+.form-group input{width:100%;padding:14px;border:1px solid var(--border);border-radius:8px;outline:none;font-family:inherit;font-size:14px;color:var(--text);background:white}
+.form-group input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,101,193,.09)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:65px}
+.toggle-password{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:700}
+.submit-btn{width:100%;border:0;background:var(--blue);color:white;padding:15px;border-radius:8px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+.submit-btn:hover{background:#1053a3}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.message{display:none;padding:13px;border-radius:8px;font-size:13px;margin-bottom:18px;overflow-wrap:anywhere}
+.message.success{display:block;background:#e8f7ee;color:#176b39;border:1px solid #b8e5c8}
+.message.error{display:block;background:#fff0f0;color:#a52b2b;border:1px solid #f2c5c5}
+.register-note{text-align:center;margin-top:22px;color:var(--muted);font-size:13px}
+.register-note a{color:var(--blue);font-weight:700}
+footer{background:var(--deep);color:#c7d8ed;padding:40px 0 20px}
+.footer-content{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+.footer-content h3{color:white;font-size:18px;margin-bottom:8px}
+.footer-content p{color:#aebfd3;font-size:13px}
+.footer-content a{color:#c7d8ed;font-size:13px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:20px;text-align:center;color:#91a5bc;font-size:12px}
+@media(max-width:850px){
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:78px;left:0;width:100%;background:white;padding:25px 5%;flex-direction:column;align-items:stretch;gap:18px;box-shadow:0 12px 20px rgba(0,0,0,.08)}
+.nav-links.show{display:flex}
+.nav-links a{padding:8px 0}
+.nav-links .login,.nav-links .register{text-align:center}
+}
+@media(max-width:550px){
+.topbar-content{justify-content:center;text-align:center}
+.card{padding:24px 20px}
+.main-section{padding:40px 0 60px}
+.hero{padding:45px 0}
+.logo-text strong{font-size:13px}
 }
 </style>
 </head>
-
 <body>
-
-<div class="topbar">
-  <div class="container topbar-content">
-    <span>🎓 Ethio American Language Center</span>
-    <span>Connect · Learn · Speak</span>
-  </div>
+<div class="topbar"><div class="container topbar-content">
+<span>🎓 Ethio American Language Center</span><span>Connect · Learn · Speak</span>
+</div></div>
+<header><div class="container nav">
+<a href="index.html" class="logo">
+<div class="logo-mark">E</div>
+<div class="logo-text"><strong>Ethio American</strong><span>LANGUAGE CENTER</span></div>
+</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a><a href="courses.html">Courses</a><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+<a href="login.html" class="login active">Login</a><a href="register.html" class="register">Register Now</a>
+</nav>
+</div></header>
+<section class="hero"><div class="container">
+<div class="eyebrow">WELCOME BACK</div>
+<h1>Student Login</h1>
+<p>Log in to your account to continue your English learning journey.</p>
+</div></section>
+<main class="main-section"><div class="container"><div class="content-wrap">
+<section class="card">
+<h2>Access Your Account</h2>
+<p class="card-description">Enter your registered email address and password.</p>
+<div id="loginMessage" class="message" role="alert"></div>
+<form id="loginForm">
+<div class="form-group">
+<label for="email">Email Address</label>
+<input type="email" id="email" placeholder="Enter your email address" autocomplete="email" required>
 </div>
-
-<header>
-  <div class="container nav">
-
-    <a href="index.html" class="logo">
-      <div class="logo-mark">E</div>
-      <div class="logo-text">
-        <strong>Ethio American</strong>
-        <span>LANGUAGE CENTER</span>
-      </div>
-    </a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="courses.html">Courses</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
-      <a href="login.html" class="login active">Login</a>
-      <a href="register.html" class="register">Register Now</a>
-    </nav>
-
-  </div>
-</header>
-
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow">WELCOME BACK</div>
-    <h1>Student Login</h1>
-    <p>Log in to your account to continue your English learning journey.</p>
-  </div>
+<div class="form-group">
+<label for="password">Password</label>
+<div class="password-wrap">
+<input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+<button type="button" class="toggle-password" id="togglePassword">SHOW</button>
+</div>
+</div>
+<button type="submit" class="submit-btn" id="loginBtn">Log In →</button>
+</form>
+<div class="register-note">Don't have an account? <a href="register.html">Register as a Student</a></div>
 </section>
-
-<main class="main-section">
-  <div class="container">
-
-    <div class="content-wrap">
-
-      <!-- LOGIN CARD -->
-      <section class="card">
-        <h2>Access Your Account</h2>
-        <p class="card-description">
-          Enter your registered email address and password.
-        </p>
-
-        <div id="loginMessage" class="message" role="alert"></div>
-
-        <form id="loginForm">
-
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-              >
-              <button type="button" class="toggle-password" id="togglePassword">SHOW</button>
-            </div>
-          </div>
-
-          <button type="submit" class="submit-btn" id="loginBtn">
-            Log In →
-          </button>
-
-        </form>
-
-        <div class="register-note">
-          Don't have an account?
-          <a href="register.html">Register as a Student</a>
-        </div>
-      </section>
-
-      <!-- PAYMENT INFORMATION -->
-      <section class="payment-card">
-        <div class="payment-heading">
-          <div class="payment-icon">🏦</div>
-          <h2>Payment Information</h2>
-        </div>
-
-        <p class="payment-intro">
-          Official payment details for Ethio American Language Center.
-        </p>
-
-        <div id="paymentStatus" class="payment-status">
-          Loading payment information...
-        </div>
-
-        <div id="paymentDetails" class="payment-details">
-
-          <div class="payment-row">
-            <span>Bank Name</span>
-            <strong id="bankName"></strong>
-          </div>
-
-          <div class="payment-row">
-            <span>Account Holder</span>
-            <strong id="accountHolder"></strong>
-          </div>
-
-          <div class="payment-row">
-            <span>Account Number</span>
-            <strong id="accountNumber"></strong>
-          </div>
-
-          <div class="fee-box">
-            <p>Registration Fee</p>
-            <strong id="registrationFee"></strong>
-          </div>
-
-          <div class="fee-box">
-            <p>Course Fee</p>
-            <strong id="courseFee"></strong>
-          </div>
-
-          <div class="instructions">
-            <h3>Payment Instructions</h3>
-            <p id="paymentInstructions"></p>
-          </div>
-
-        </div>
-
-        <p class="payment-note">
-          Please confirm payment details with the center before making a deposit. Payment information is displayed for viewing only. Only an authorized administrator can update it.
-        </p>
-      </section>
-
-    </div>
-  </div>
-</main>
-
-<footer>
-  <div class="container">
-
-    <div class="footer-content">
-      <div>
-        <h3>Ethio American Language Center</h3>
-        <p>Connect · Learn · Speak</p>
-      </div>
-
-      <div>
-        <a href="index.html">Home</a> &nbsp; | &nbsp;
-        <a href="courses.html">Courses</a> &nbsp; | &nbsp;
-        <a href="contact.html">Contact</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      © <span id="year"></span> Ethio American Language Center. All Rights Reserved.
-    </div>
-
-  </div>
-</footer>
-
+</div></div></main>
+<footer><div class="container">
+<div class="footer-content">
+<div><h3>Ethio American Language Center</h3><p>Connect · Learn · Speak</p></div>
+<div><a href="index.html">Home</a> &nbsp; | &nbsp; <a href="courses.html">Courses</a> &nbsp; | &nbsp; <a href="contact.html">Contact</a></div>
+</div>
+<div class="footer-bottom">© <span id="year"></span> Ethio American Language Center. All Rights Reserved.</div>
+</div></footer>
 <script>
-/* SUPABASE CONNECTION */
-const SUPABASE_URL = "https://gdawpyrjscrocjxdsphl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_V1ftP1gprlI0KJqeLD6e5w_Tl00butF";
+const SUPABASE_URL="https://gdawpyrjscrocjxdsphl.supabase.co";
+const SUPABASE_KEY="sb_publishable_V1ftP1gprlI0KJqeLD6e5w_Tl00butF";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-/* MOBILE NAVIGATION */
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("show");
-  menuBtn.setAttribute(
-    "aria-expanded",
-    navLinks.classList.contains("show")
-  );
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("show");
+menuBtn.setAttribute("aria-expanded",navLinks.classList.contains("show"));
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("show");
+menuBtn.setAttribute("aria-expanded","false");
+});
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("show");
-    menuBtn.setAttribute("aria-expanded", "false");
-  });
+document.getElementById("togglePassword").addEventListener("click",function(){
+const password=document.getElementById("password");
+if(password.type==="password"){password.type="text";this.textContent="HIDE";}
+else{password.type="password";this.textContent="SHOW";}
 });
 
-/* SHOW / HIDE PASSWORD */
-document.getElementById("togglePassword").addEventListener("click", function() {
-  const password = document.getElementById("password");
+function showLoginMessage(message,type){
+const box=document.getElementById("loginMessage");
+box.textContent=message;
+box.className="message "+type;
+}
 
-  if (password.type === "password") {
-    password.type = "text";
-    this.textContent = "HIDE";
-  } else {
-    password.type = "password";
-    this.textContent = "SHOW";
-  }
+document.getElementById("loginForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const loginBtn=document.getElementById("loginBtn");
+const email=document.getElementById("email").value.trim().toLowerCase();
+const password=document.getElementById("password").value;
+loginBtn.disabled=true;
+loginBtn.textContent="Checking Account...";
+showLoginMessage("","error");
+try{
+const {data:authData,error:authError}=await supabaseClient.auth.signInWithPassword({email,password});
+if(authError)throw authError;
+const user=authData.user;
+if(!user)throw new Error("Your account could not be identified.");
+const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("id, full_name, email, role, status").eq("id",user.id).maybeSingle();
+if(profileError)throw profileError;
+if(!profile){
+await supabaseClient.auth.signOut();
+throw new Error("Your student profile was not found. Please contact the administrator.");
+}
+const role=String(profile.role||"").toLowerCase();
+const status=String(profile.status||"").toLowerCase();
+if(status!=="approved"){
+await supabaseClient.auth.signOut();
+if(status==="pending")throw new Error("Your registration is waiting for administrator approval. You cannot access learning services yet.");
+if(status==="rejected")throw new Error("Your registration has been rejected. Please contact the administrator.");
+throw new Error("Your account is not approved. Please contact the administrator.");
+}
+if(role==="admin"){window.location.replace("admin/dashboard.html");return;}
+if(role==="student"){window.location.replace("student/dashboard.html");return;}
+await supabaseClient.auth.signOut();
+throw new Error("This account does not have an authorized portal role.");
+}catch(error){
+showLoginMessage(error.message||"Login failed. Please try again.","error");
+}finally{
+loginBtn.disabled=false;
+loginBtn.textContent="Log In →";
+}
 });
-
-/* MESSAGE DISPLAY */
-function showLoginMessage(message, type) {
-  const box = document.getElementById("loginMessage");
-  box.textContent = message;
-  box.className = "message " + type;
-}
-
-/* LOGIN */
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const loginBtn = document.getElementById("loginBtn");
-  const email = document.getElementById("email").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-
-  loginBtn.disabled = true;
-  loginBtn.textContent = "Checking Account...";
-  showLoginMessage("", "error");
-
-  try {
-    const { data: authData, error: authError } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (authError) throw authError;
-
-    const user = authData.user;
-
-    if (!user) {
-      throw new Error("Your account could not be identified.");
-    }
-
-    /*
-      Retrieve the account's role and approval status
-      from the trusted profiles database table.
-    */
-    const { data: profile, error: profileError } =
-      await supabaseClient
-        .from("profiles")
-        .select("id, full_name, email, role, status")
-        .eq("id", user.id)
-        .maybeSingle();
-
-    if (profileError) throw profileError;
-
-    if (!profile) {
-      await supabaseClient.auth.signOut();
-      throw new Error(
-        "Your student profile was not found. Please contact the administrator."
-      );
-    }
-
-    const role = String(profile.role || "").toLowerCase();
-    const status = String(profile.status || "").toLowerCase();
-
-    /* ONLY APPROVED ACCOUNTS MAY ENTER */
-    if (status !== "approved") {
-      await supabaseClient.auth.signOut();
-
-      if (status === "pending") {
-        throw new Error(
-          "Your registration is waiting for administrator approval. You cannot access learning services yet."
-        );
-      }
-
-      if (status === "rejected") {
-        throw new Error(
-          "Your registration has been rejected. Please contact the administrator."
-        );
-      }
-
-      throw new Error(
-        "Your account is not approved. Please contact the administrator."
-      );
-    }
-
-    /* ADMIN LOGIN */
-    if (role === "admin") {
-      window.location.replace("admin/dashboard.html");
-      return;
-    }
-
-    /* STUDENT LOGIN */
-    if (role === "student") {
-      window.location.replace("student/dashboard.html");
-      return;
-    }
-
-    await supabaseClient.auth.signOut();
-    throw new Error("This account does not have an authorized portal role.");
-
-  } catch (error) {
-    showLoginMessage(
-      error.message || "Login failed. Please try again.",
-      "error"
-    );
-  } finally {
-    loginBtn.disabled = false;
-    loginBtn.textContent = "Log In →";
-  }
-});
-
-/* PAYMENT INFORMATION */
-function setPaymentText(id, value, fallback = "Not provided") {
-  document.getElementById(id).textContent =
-    value === null || value === undefined || String(value).trim() === ""
-      ? fallback
-      : String(value);
-}
-
-function formatFee(value, currency) {
-  if (value === null || value === undefined || value === "") {
-    return "Not provided";
-  }
-
-  const number = Number(value);
-
-  if (!Number.isFinite(number)) {
-    return String(value) + " " + currency;
-  }
-
-  return number.toLocaleString("en-US") + " " + currency;
-}
-
-async function loadPaymentInformation() {
-  const statusBox = document.getElementById("paymentStatus");
-  const detailsBox = document.getElementById("paymentDetails");
-
-  try {
-    const { data, error } = await supabaseClient
-      .from("nexus_payment_settings")
-      .select("bank_name, account_holder, account_number, registration_fee, course_fee, currency, payment_instructions")
-      .eq("id", 1)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      statusBox.textContent =
-        "Payment information has not been configured yet. Please contact the center.";
-      return;
-    }
-
-    const currency = data.currency || "ETB";
-
-    setPaymentText("bankName", data.bank_name);
-    setPaymentText("accountHolder", data.account_holder);
-    setPaymentText("accountNumber", data.account_number);
-    setPaymentText(
-      "registrationFee",
-      formatFee(data.registration_fee, currency)
-    );
-    setPaymentText(
-      "courseFee",
-      formatFee(data.course_fee, currency)
-    );
-    setPaymentText("paymentInstructions", data.payment_instructions);
-
-    statusBox.style.display = "none";
-    detailsBox.style.display = "block";
-
-  } catch (error) {
-    console.error("Payment information error:", error);
-
-    statusBox.textContent =
-      "Payment information is temporarily unavailable. Please contact the center.";
-  }
-}
-
-/* INITIALIZE */
-document.getElementById("year").textContent = new Date().getFullYear();
-
-loadPaymentInformation();
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-
 </body>
 </html>
