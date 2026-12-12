@@ -1,265 +1,897 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d36">
-<meta name="description" content="Nexus Language Center — Connect, learn and speak English with confidence.">
-<title>Nexus Language Center | Learn English with Confidence</title>
+<meta name="theme-color" content="#102747">
+<meta name="description" content="Ethio American Language Center — Connect, learn and speak English with confidence.">
+<title>Ethio American Language Center | Learn English with Confidence</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#101d36;--navy2:#172b4d;--blue:#3769d7;--gold:#e8b64e;--ink:#172033;--muted:#69758a;--bg:#f4f6fa;--white:#fff;--line:#e5e9f0;--green:#16845b;--red:#c44747;--shadow:0 18px 50px #172b4d12}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.container{width:min(1160px,92%);margin:auto}.topbar{background:var(--navy);color:#dbe4f4;font-size:13px;padding:9px 0}.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.navbar{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.navinner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;color:var(--navy);text-decoration:none}.brandmark{width:43px;height:43px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:800 20px Manrope}.brand strong{font:800 17px Manrope;display:block}.brand small{font-size:10px;letter-spacing:2px;color:var(--muted)}.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{color:#47536a;text-decoration:none;font-weight:600;font-size:14px}.navlinks a:hover{color:var(--blue)}.btn{border-radius:11px;padding:12px 18px;font-weight:700;transition:.2s}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#2856bd;transform:translateY(-1px)}.btn-dark{background:var(--navy);color:#fff}.btn-outline{border:1px solid var(--line);background:#fff;color:var(--navy)}.btn-gold{background:var(--gold);color:var(--navy)}.btn-danger{background:#fff0f0;color:var(--red)}.hero{background:linear-gradient(115deg,#101d36f2,#172b4de8),url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85") center/cover;color:#fff;padding:95px 0 100px}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}.hero h1{font:800 clamp(38px,5vw,64px)/1.08 Manrope;margin:18px 0}.hero p{font-size:17px;line-height:1.8;color:#d6dfed;max-width:610px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-card{background:#ffffff12;border:1px solid #ffffff2c;border-radius:24px;padding:27px;backdrop-filter:blur(10px)}.hero-card h3{font:700 20px Manrope;margin:0 0 16px}.feature{display:flex;gap:12px;align-items:flex-start;margin:16px 0;color:#e2e9f4}.check{color:var(--gold);font-size:19px}.section{padding:75px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 35px}.section-head h2{font:800 clamp(28px,3vw,39px) Manrope;color:var(--navy);margin:10px 0}.section-head p{color:var(--muted);line-height:1.7}.category-grid,.course-grid,.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.category-card,.course-card,.panel,.stat-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px #172b4d08}.category-card{transition:.2s}.category-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.category-icon{width:47px;height:47px;border-radius:14px;background:#edf2ff;color:var(--blue);display:grid;place-items:center;font-size:22px}.category-card h3{font:700 17px Manrope;margin:15px 0 7px}.category-card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}.about{background:#fff}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-img{width:100%;height:360px;object-fit:cover;border-radius:24px}.about h2{font:800 36px Manrope;color:var(--navy)}.about p{line-height:1.8;color:var(--muted)}.footer{background:var(--navy);color:#d5deec;padding:38px 0}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:#fff}.auth-wrap{min-height:calc(100vh - 120px);display:grid;place-items:center;padding:45px 15px;background:linear-gradient(130deg,#101d36,#294775)}.auth-card{width:min(520px,100%);background:#fff;border-radius:23px;padding:30px;box-shadow:var(--shadow)}.auth-card h2{font:800 27px Manrope;color:var(--navy);margin:5px 0}.muted{color:var(--muted)}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#39445a}.field input,.field select,.field textarea{width:100%;border:1px solid #dce2ec;border-radius:10px;padding:12px 13px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3769d71a}.auth-card .btn{width:100%;margin-top:8px}.auth-switch{text-align:center;margin-top:18px;font-size:14px}.link{color:var(--blue);font-weight:700;cursor:pointer}.message{padding:12px 14px;border-radius:10px;font-size:13px;margin:12px 0}.message.error{background:#fff0f0;color:var(--red)}.message.success{background:#eaf8f1;color:var(--green)}.payment-box{margin-top:22px;padding:18px;border:1px solid #e7d6a8;background:#fffaf0;border-radius:15px}.payment-box h3{font:800 17px Manrope;color:var(--navy);margin:0 0 10px}.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.payment-item{background:#fff;border-radius:9px;padding:10px;font-size:13px}.payment-item small{display:block;color:var(--muted);margin-bottom:3px}.payment-item strong{overflow-wrap:anywhere}.dashboard{padding:35px 0 70px}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}.dashhead h1{font:800 30px Manrope;color:var(--navy);margin:0}.dash-layout{display:grid;grid-template-columns:230px 1fr;gap:22px}.sidebar{background:var(--navy);color:#fff;border-radius:18px;padding:18px;height:max-content}.sidebar button{display:block;width:100%;text-align:left;background:transparent;color:#d7e0ef;padding:12px;border-radius:9px;margin:3px 0;font-weight:600}.sidebar button.active,.sidebar button:hover{background:#ffffff1c;color:#fff}.content{min-width:0}.stat-card small{color:var(--muted);font-weight:600}.stat-card strong{display:block;font:800 29px Manrope;color:var(--navy);margin-top:8px}.panel{margin-bottom:18px}.panel h2,.panel h3{font-family:Manrope;color:var(--navy);margin-top:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800;background:#edf2ff;color:var(--blue)}.pill.approved,.pill.published,.pill.present{background:#e9f7f0;color:var(--green)}.pill.pending,.pill.absent{background:#fff5df;color:#9a6b10}.pill.rejected{background:#fff0f0;color:var(--red)}.course-card{padding:0;overflow:hidden}.course-cover{height:130px;background:linear-gradient(120deg,#172b4d,#4775c8);display:grid;place-items:center;color:#fff;font-size:35px}.course-body{padding:18px}.course-body h3{font:700 17px Manrope;margin:0 0 8px}.course-body p{font-size:13px;line-height:1.6;color:var(--muted)}.course-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.lesson-list button{width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:7px 0;color:var(--ink)}.lesson-list button:hover{border-color:var(--blue)}.lesson-content{line-height:1.85;color:#344057}.lesson-content h2,.lesson-content h3{color:var(--navy)}.empty{padding:25px;text-align:center;color:var(--muted);background:#f8f9fc;border-radius:12px}.inline-actions{display:flex;gap:8px;flex-wrap:wrap}.inline-actions .btn{padding:8px 11px;font-size:12px}.mobile-menu{display:none}
-@media(max-width:800px){.hero-grid,.about-grid,.dash-layout{grid-template-columns:1fr}.category-grid,.course-grid,.stat-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.mobile-menu{display:block}.sidebar{display:flex;overflow:auto;gap:5px}.sidebar button{white-space:nowrap;width:auto}.hero{padding:65px 0}.about-img{height:260px}}
-@media(max-width:540px){.category-grid,.course-grid,.stat-grid{grid-template-columns:1fr}.payment-grid{grid-template-columns:1fr}.navinner{height:68px}.brand strong{font-size:14px}.hero h1{font-size:39px}.auth-card{padding:23px}.section{padding:55px 0}}
+:root {
+  --navy: #102747;
+  --deep: #091a30;
+  --blue: #1765c1;
+  --light-blue: #eaf3ff;
+  --white: #ffffff;
+  --muted: #687990;
+  --light: #f4f8fd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--navy);
+  background: white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 20px rgba(0,0,0,.06);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: Manrope;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo-name {
+  font-family: Manrope;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.logo-name small {
+  display: block;
+  color: var(--blue);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 21px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .25s;
+  border: none;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: white;
+}
+
+.btn-blue:hover {
+  background: #0f4e9b;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid #d6e0ee;
+  color: var(--navy);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 27px;
+  color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  background:
+    linear-gradient(90deg, rgba(6,22,44,.96) 0%, rgba(6,22,44,.85) 48%, rgba(6,22,44,.30) 100%),
+    url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85')
+    center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero-content {
+  max-width: 680px;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  color: #8fc4ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: Manrope;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  font-weight: 800;
+  margin-bottom: 23px;
+}
+
+.hero h1 span {
+  color: #70b4ff;
+}
+
+.hero p {
+  color: #d4dfed;
+  line-height: 1.9;
+  font-size: 16px;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.btn-light {
+  background: white;
+  color: var(--navy);
+}
+
+.btn-light:hover {
+  background: #eaf3ff;
+}
+
+/* INTRO */
+
+.intro {
+  padding: 70px 0;
+  background: var(--light);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.intro h2,
+.section-title {
+  font-family: Manrope;
+  font-size: 34px;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 23px;
+}
+
+.blue-line {
+  width: 55px;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--blue);
+  margin-bottom: 20px;
+}
+
+.intro-image {
+  height: 320px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* COURSES */
+
+.courses {
+  padding: 75px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.course-card {
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  transition: .25s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(16,39,71,.10);
+}
+
+.course-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+}
+
+.course-body {
+  padding: 23px;
+}
+
+.course-body h3 {
+  font-family: Manrope;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.course-body p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.course-link {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* WHY US */
+
+.why {
+  padding: 65px 0;
+  background: var(--light-blue);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.why-card {
+  background: white;
+  padding: 28px;
+  border-radius: 13px;
+  border: 1px solid #dce9f8;
+}
+
+.why-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e5f1ff;
+  color: var(--blue);
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.why-card h3 {
+  font-family: Manrope;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.why-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+  background: var(--navy);
+  color: white;
+  padding: 70px 0;
+  text-align: center;
+}
+
+.cta h2 {
+  font-family: Manrope;
+  font-size: 34px;
+  margin-bottom: 14px;
+}
+
+.cta p {
+  color: #c6d5e8;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--deep);
+  color: white;
+  padding: 48px 0 22px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+footer p {
+  color: #aebed2;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+footer h4 {
+  margin-bottom: 17px;
+  color: #8fc4ff;
+}
+
+.footer-links {
+  display: grid;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #c6d5e8;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #8fc4ff;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #91a4bb;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    box-shadow: 0 12px 20px rgba(0,0,0,.08);
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-actions .btn-outline {
+    display: none;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .course-grid,
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 550px) {
+  header {
+    height: 72px;
+  }
+
+  .nav-links {
+    top: 72px;
+  }
+
+  .logo-name {
+    font-size: 13px;
+  }
+
+  .logo-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .nav-actions .btn-blue {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 530px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .intro,
+  .courses {
+    padding: 55px 0;
+  }
+
+  .intro h2,
+  .section-title,
+  .cta h2 {
+    font-size: 28px;
+  }
+
+  .course-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .intro-image {
+    height: 230px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="topbar"><div class="container"><span>✦ English for confidence, connection and opportunity</span><span>Learn at your own pace · Beginner to Advanced</span></div></div>
-<header class="navbar"><div class="container navinner">
-<a class="brand" href="#" onclick="showHome();return false"><span class="brandmark">N</span><span><strong>NEXUS LANGUAGE CENTER</strong><small>CONNECT · LEARN · SPEAK</small></span></a>
-<nav class="navlinks"><a href="#home" onclick="showHome()">Home</a><a href="#programs" onclick="showHome()">Programs</a><a href="#about" onclick="showHome()">About</a><a href="#" onclick="openAuth('login');return false">Student Login</a></nav>
-<button class="btn btn-primary" id="navAction" onclick="openAuth('register')">Join Nexus</button>
-</div></header>
-<main id="publicPage">
-<section class="hero" id="home"><div class="container hero-grid"><div><div class="eyebrow">Your English journey starts here</div><h1>Speak English with <span style="color:var(--gold)">confidence.</span></h1><p>Build real-world English skills through practical lessons, American expressions, everyday conversations, grammar, vocabulary and pronunciation practice.</p><div class="hero-actions"><button class="btn btn-gold" onclick="openAuth('register')">Start Learning →</button><button class="btn btn-outline" onclick="document.getElementById('programs').scrollIntoView()" style="background:#ffffff12;color:white;border-color:#ffffff55">Explore Programs</button></div></div><div class="hero-card"><h3>Learn English that you can actually use.</h3><div class="feature"><span class="check">✓</span><span>Everyday American English and natural expressions</span></div><div class="feature"><span class="check">✓</span><span>Grammar, vocabulary and phrasal verbs</span></div><div class="feature"><span class="check">✓</span><span>Speaking, listening and pronunciation practice</span></div><div class="feature"><span class="check">✓</span><span>Lessons from beginner to advanced level</span></div></div></div></section>
-<section class="section" id="programs"><div class="container"><div class="section-head"><div class="eyebrow">Explore our programs</div><h2>Build every part of your English</h2><p>Choose a learning area and develop the skills you need for school, work, travel and everyday conversations.</p></div><div class="category-grid" id="publicCategories"></div></div></section>
-<section class="section about" id="about"><div class="container about-grid"><img class="about-img" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85" alt="Students learning together"><div><div class="eyebrow">About Nexus</div><h2>Connect. Learn. Speak with Confidence.</h2><p>Nexus Language Center is a place to grow your English step by step. Our learning approach focuses on useful language, clear explanations and practice that helps you communicate naturally.</p><p>Whether you are just starting or improving advanced communication, you can learn at your own level and move forward with confidence.</p><button class="btn btn-primary" onclick="openAuth('register')">Create your account</button></div></div></section>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">
+      <div class="logo-icon">E</div>
+      <div class="logo-name">
+        ETHIO AMERICAN
+        <small>LANGUAGE CENTER</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-blue">Join Us</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          Welcome to Ethio American Language Center
+        </div>
+
+        <h1>
+          Connect.<br>
+          Learn.<br>
+          <span>Speak with Confidence.</span>
+        </h1>
+
+        <p>
+          Build your English skills, express your ideas and
+          discover new opportunities. Your journey toward
+          confident communication starts here.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="register.html" class="btn btn-blue">
+            Start Learning →
+          </a>
+
+          <a href="courses.html" class="btn btn-light">
+            Explore Courses
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="intro">
+    <div class="container intro-grid">
+
+      <div>
+        <div class="eyebrow" style="color:#1765c1">
+          Discover Our Center
+        </div>
+
+        <div class="blue-line"></div>
+
+        <h2>English is more than a language. It's an opportunity.</h2>
+
+        <p>
+          At Ethio American Language Center, we believe everyone
+          deserves the confidence to communicate. We help learners
+          develop practical English skills through engaging lessons,
+          vocabulary, grammar and everyday conversations.
+        </p>
+
+        <a href="about.html" class="btn btn-blue">
+          Discover Our Story →
+        </a>
+      </div>
+
+      <div class="intro-image">
+        <img
+          src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85"
+          alt="Students learning together">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="courses">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow" style="color:#1765c1">
+          What You Can Learn
+        </div>
+
+        <h2 class="section-title">
+          Explore Our Learning Programs
+        </h2>
+
+        <p>
+          Develop essential English skills through practical
+          lessons designed to help you communicate confidently.
+        </p>
+      </div>
+
+      <div class="course-grid">
+
+        <article class="course-card">
+          <img
+            src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=85"
+            alt="English vocabulary learning">
+
+          <div class="course-body">
+            <h3>Vocabulary & Grammar</h3>
+            <p>
+              Improve your vocabulary, understand grammar
+              and build stronger English sentences.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore program →
+            </a>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=85"
+            alt="Students practicing English">
+
+          <div class="course-body">
+            <h3>Speaking & Conversation</h3>
+            <p>
+              Practice everyday English expressions and
+              become more confident when speaking.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore program →
+            </a>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <img
+            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=85"
+            alt="Student studying English">
+
+          <div class="course-body">
+            <h3>Reading & Writing</h3>
+            <p>
+              Strengthen your reading comprehension,
+              writing skills and communication.
+            </p>
+            <a href="courses.html" class="course-link">
+              Explore program →
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow" style="color:#1765c1">
+          Why Choose Us
+        </div>
+
+        <h2 class="section-title">
+          Learn English Your Way
+        </h2>
+
+        <p>
+          Build useful skills and develop confidence
+          through a practical learning experience.
+        </p>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="why-card">
+          <div class="why-icon">📚</div>
+          <h3>Practical Lessons</h3>
+          <p>
+            Learn useful English for everyday situations,
+            communication and real-life conversations.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">🎯</div>
+          <h3>Learn at Your Level</h3>
+          <p>
+            Start from your current English level and
+            gradually improve your language skills.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon">🌍</div>
+          <h3>Build Confidence</h3>
+          <p>
+            Develop the confidence to express your ideas
+            and communicate with people around the world.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta">
+    <div class="container">
+
+      <div class="eyebrow">
+        Your Journey Starts Here
+      </div>
+
+      <h2>Ready to improve your English?</h2>
+
+      <p>
+        Take the first step. Join Ethio American Language Center
+        and start building your confidence today.
+      </p>
+
+      <a href="register.html" class="btn btn-blue">
+        Register Now →
+      </a>
+
+    </div>
+  </section>
+
 </main>
-<section id="authPage" class="auth-wrap hidden"><div class="auth-card">
-<div class="brand" style="margin-bottom:22px"><span class="brandmark">N</span><span><strong>NEXUS LANGUAGE CENTER</strong><small>STUDENT PORTAL</small></span></div>
-<div id="loginForm"><h2>Welcome back</h2><p class="muted">Sign in to continue learning.</p><div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div><div id="loginMsg"></div><button class="btn btn-primary" onclick="login()">Sign In</button><p class="auth-switch">New to Nexus? <span class="link" onclick="switchAuth('register')">Create an account</span></p><p class="auth-switch"><span class="link" onclick="resetPassword()">Forgot password?</span></p></div>
-<div id="registerForm" class="hidden"><h2>Create your account</h2><p class="muted">Start your English learning journey.</p><div class="field"><label>Full Name</label><input id="regName" autocomplete="name" placeholder="Enter your full name"></div><div class="field"><label>Email Address</label><input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><div class="field"><label>English Level</label><select id="regLevel"><option value="">Choose your current level</option><option>Beginner</option><option>Elementary</option><option>Intermediate</option><option>Upper-Intermediate</option><option>Advanced</option></select></div><div id="registerMsg"></div><button class="btn btn-primary" onclick="register()">Create Account</button><p class="auth-switch">Already registered? <span class="link" onclick="switchAuth('login')">Sign in</span></p></div>
-<div class="payment-box" id="publicPayment"><h3>Registration & Course Fees</h3><p class="muted" style="font-size:13px;margin-top:0">Bank payment information from Nexus administration.</p><div id="publicPaymentContent" class="muted">Loading payment information…</div></div>
-<button class="btn btn-outline" style="margin-top:12px;width:100%" onclick="showHome()">← Back to website</button></div></section>
-<section id="dashboardPage" class="dashboard hidden"><div class="container"><div class="dashhead"><div><div class="eyebrow">Nexus learning portal</div><h1 id="welcomeTitle">Welcome</h1><p class="muted" id="welcomeSub">Your learning space</p></div><button class="btn btn-outline" onclick="logout()">Sign Out</button></div><div class="dash-layout"><aside class="sidebar" id="sideNav"></aside><div class="content" id="dashContent"></div></div></div></section>
-<footer class="footer"><div class="container footerrow"><div><strong>NEXUS LANGUAGE CENTER</strong><p style="margin:8px 0 0;font-size:13px">Connect. Learn. Speak with Confidence.</p></div><div style="font-size:13px">© <span id="year"></span> Nexus Language Center. All rights reserved.</div></div></footer>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <a href="index.html" class="logo">
+          <div class="logo-icon">E</div>
+
+          <div class="logo-name">
+            ETHIO AMERICAN
+            <small>LANGUAGE CENTER</small>
+          </div>
+        </a>
+
+        <p>
+          Connect · Learn · Speak.<br>
+          Empowering learners to communicate
+          confidently through English.
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="courses.html">Courses</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Get Started</h4>
+
+        <div class="footer-links">
+          <a href="register.html">Student Registration</a>
+          <a href="login.html">Student Login</a>
+          <a href="login.html">Staff Login</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> Ethio American Language Center.
+      All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
 <script>
-const SUPABASE_URL="https://gdawpyrjscrocjxdsphl.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_V1ftP1gprlI0KJqeLD6e5w_Tl00butF";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const CATEGORIES=[
-["American Slang","🗣️","Learn casual words and phrases used in everyday American conversations."],
-["Idioms","💡","Understand common expressions whose meanings go beyond the words."],
-["Vocabulary","📚","Grow your vocabulary with useful words, examples and practice."],
-["Everyday Expressions","💬","Speak naturally in daily situations, from greetings to making plans."],
-["Grammar","✍️","Build clear sentences and understand English grammar step by step."],
-["Pronunciation","🎙️","Improve sounds, stress, rhythm and clear American-style pronunciation."],
-["Phrasal Verbs","🔗","Learn common verb combinations and how people really use them."],
-["Conversation Practice","🤝","Practice speaking, asking questions and keeping conversations going."],
-["Listening & Reading","🎧","Improve comprehension with short texts and listening activities."],
-["Quizzes & Tests","📝","Check your understanding and review what you have learned."]
-];
-const BUILTIN=[
-{category:"American Slang",title:"Sound Natural: Everyday American Slang",level:"Beginner",body:`<h2>What is slang?</h2><p>Slang is informal language people often use with friends and in relaxed conversations. It is useful to understand, but it may not be suitable for formal writing.</p><h3>Common expressions</h3><ul><li><b>What's up?</b> — How are you? / What is happening?</li><li><b>Awesome</b> — Very good or impressive.</li><li><b>Chill</b> — Relax or stay calm.</li><li><b>No worries</b> — It's okay; don't worry about it.</li><li><b>My bad</b> — I made a mistake.</li><li><b>I'm down</b> — I agree or would like to join.</li></ul><h3>Example conversation</h3><p><b>A:</b> What's up? Are you coming to the game?<br><b>B:</b> Yeah, I'm down!<br><b>A:</b> Awesome. See you there.</p><h3>Practice</h3><p>Complete this sentence: “I made a mistake. ______.”</p><p><b>Answer:</b> My bad.</p>`},
-{category:"Idioms",title:"5 Useful English Idioms",level:"Beginner",body:`<h2>What is an idiom?</h2><p>An idiom is a phrase with a meaning that is different from the literal meaning of its words.</p><ul><li><b>Break the ice</b> — Make people feel comfortable at the start of a conversation.</li><li><b>Piece of cake</b> — Something very easy.</li><li><b>Under the weather</b> — Feeling sick.</li><li><b>Once in a blue moon</b> — Very rarely.</li><li><b>Hit the books</b> — Study hard.</li></ul><h3>Examples</h3><p>“The test was a piece of cake.” = The test was very easy.</p><p>“I need to hit the books tonight.” = I need to study tonight.</p><h3>Quick check</h3><p>If something is “a piece of cake,” is it difficult or easy?</p><p><b>Answer:</b> Easy.</p>`},
-{category:"Vocabulary",title:"10 Powerful Everyday Words",level:"Beginner",body:`<h2>Build your vocabulary</h2><p>Learn each word with its meaning and an example sentence.</p><ol><li><b>Improve</b> — become better. “I want to improve my English.”</li><li><b>Confident</b> — sure of yourself. “She feels confident when speaking.”</li><li><b>Opportunity</b> — a chance to do something. “This course is a great opportunity.”</li><li><b>Eventually</b> — in the end. “Eventually, you will become fluent.”</li><li><b>Usually</b> — most of the time. “I usually study at night.”</li><li><b>Suggest</b> — offer an idea. “Can you suggest a good book?”</li><li><b>Realize</b> — understand something. “I realized my mistake.”</li><li><b>Manage</b> — succeed in doing something. “I managed to finish the task.”</li><li><b>Prefer</b> — like one thing more. “I prefer tea to coffee.”</li><li><b>Perhaps</b> — maybe. “Perhaps we can meet tomorrow.”</li></ol>`},
-{category:"Everyday Expressions",title:"Greetings and Small Talk",level:"Beginner",body:`<h2>Start a conversation</h2><p>These expressions help you greet people and make friendly conversation.</p><ul><li>“Hey, how's it going?” — Friendly way to ask how someone is.</li><li>“Good to see you.” — A warm greeting.</li><li>“How have you been?” — Ask about someone's recent life.</li><li>“What have you been up to?” — Ask what someone has been doing.</li><li>“It was nice talking to you.” — Polite way to end a conversation.</li></ul><h3>Sample conversation</h3><p><b>A:</b> Hey! How's it going?<br><b>B:</b> Pretty good, thanks. How about you?<br><b>A:</b> I'm doing well. What have you been up to?<br><b>B:</b> Just studying and working on my English.</p>`},
-{category:"Grammar",title:"Present Simple: Daily Habits",level:"Beginner",body:`<h2>Present simple</h2><p>Use the present simple for habits, routines and facts.</p><h3>Form</h3><p><b>I / You / We / They + base verb</b><br>I study English every day.</p><p><b>He / She / It + verb-s</b><br>She studies English every day.</p><h3>Negative</h3><p>I don't watch TV every night.<br>He doesn't watch TV every night.</p><h3>Questions</h3><p>Do you speak English?<br>Does she work here?</p><h3>Practice</h3><p>Choose the correct sentence: “He ___ English.” (study / studies)</p><p><b>Answer:</b> studies.</p>`},
-{category:"Pronunciation",title:"Word Stress and Clear Pronunciation",level:"Beginner",body:`<h2>Why word stress matters</h2><p>In English, one part of a word is often stronger or louder. This is called word stress.</p><ul><li><b>TA</b>-ble</li><li>be-<b>GIN</b></li><li><b>HAP</b>-py</li><li>im-<b>POR</b>-tant</li></ul><h3>Practice routine</h3><ol><li>Listen to a word from a trusted dictionary audio.</li><li>Say it slowly.</li><li>Notice the strongest syllable.</li><li>Repeat it in a full sentence.</li><li>Record yourself and compare.</li></ol><p>Tip: A clear, understandable accent is more important than copying someone perfectly.</p>`},
-{category:"Phrasal Verbs",title:"5 Phrasal Verbs You Need",level:"Intermediate",body:`<h2>Useful phrasal verbs</h2><ul><li><b>Find out</b> — discover information. “I found out the answer.”</li><li><b>Give up</b> — stop trying. “Never give up on your goals.”</li><li><b>Carry on</b> — continue. “Please carry on reading.”</li><li><b>Look after</b> — take care of. “She looks after her little brother.”</li><li><b>Run into</b> — meet someone unexpectedly. “I ran into an old friend.”</li></ul><p>Write one original sentence for each phrasal verb.</p>`},
-{category:"Conversation Practice",title:"How to Keep a Conversation Going",level:"Intermediate",body:`<h2>Keep the conversation moving</h2><p>Good conversations are not only about answering. Ask follow-up questions and show interest.</p><h3>Useful follow-up questions</h3><ul><li>“Really? How did that happen?”</li><li>“What was that like?”</li><li>“Why do you think so?”</li><li>“What happened next?”</li><li>“How did you get interested in that?”</li></ul><h3>Simple formula</h3><p><b>Answer + Detail + Question</b></p><p>Example: “I enjoy reading. I mostly read stories about history. What do you like reading?”</p>`},
-{category:"Listening & Reading",title:"Reading Practice: A New Skill",level:"Intermediate",body:`<h2>A small step every day</h2><p>When Hana started learning English, she was afraid of making mistakes. She decided to practice for fifteen minutes every day. She read short stories, listened to simple conversations and wrote down new words. At first, progress felt slow. After several months, she noticed that she could understand more and speak with greater confidence. She learned that consistency was more important than studying for many hours once in a while.</p><h3>Comprehension questions</h3><ol><li>How long did Hana practice each day?</li><li>What three activities did she use?</li><li>What lesson did she learn?</li></ol><p><b>Answers:</b> 15 minutes; reading, listening and writing new words; consistency matters.</p>`},
-{category:"Quizzes & Tests",title:"English Level Check: Starter Quiz",level:"Beginner",body:`<h2>Test yourself</h2><p><b>1.</b> She ___ to school every day. (go / goes)<br><b>2.</b> “Piece of cake” means: (very easy / very expensive)<br><b>3.</b> What is the past tense of “go”? (goed / went)<br><b>4.</b> “What's up?” is usually: (informal / very formal)<br><b>5.</b> Choose the correct sentence: (He don't know / He doesn't know)</p><h3>Answer key</h3><p>1. goes · 2. very easy · 3. went · 4. informal · 5. He doesn't know</p><p>Score yourself: 5 correct = excellent start; 3–4 = good progress; 0–2 = review and try again.</p>`}
-];
-let currentUser=null,currentProfile=null,currentTab="overview",allCourses=[],allLessons=[],allProfiles=[],paymentSettings=null;
-const $=id=>document.getElementById(id);
-$("year").textContent=new Date().getFullYear();
-function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showHome(){$("publicPage").classList.remove("hidden");$("authPage").classList.add("hidden");$("dashboardPage").classList.add("hidden");window.scrollTo(0,0);}
-function openAuth(which="login"){$("publicPage").classList.add("hidden");$("dashboardPage").classList.add("hidden");$("authPage").classList.remove("hidden");switchAuth(which);loadPaymentSettings();window.scrollTo(0,0);}
-function switchAuth(which){$("loginForm").classList.toggle("hidden",which!=="login");$("registerForm").classList.toggle("hidden",which!=="register");}
-function msg(id,text,type="error"){$(id).innerHTML=text?`<div class="message ${type}">${esc(text)}</div>`:"";}
-function showDashboard(){$("publicPage").classList.add("hidden");$("authPage").classList.add("hidden");$("dashboardPage").classList.remove("hidden");window.scrollTo(0,0);renderDashboard();}
-function renderPublicCategories(){$("publicCategories").innerHTML=CATEGORIES.map(c=>`<article class="category-card"><div class="category-icon">${c[1]}</div><h3>${c[0]}</h3><p>${c[2]}</p></article>`).join("");}
-renderPublicCategories();
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-function formatMoney(value){const n=Number(value||0);return `${esc(paymentSettings?.currency||"ETB")} ${n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;}
-async function loadPaymentSettings(){
- const {data,error}=await db.from("nexus_payment_settings").select("*").eq("id",1).maybeSingle();
- if(error){$("publicPaymentContent").innerHTML=`<span>Payment information is temporarily unavailable. Please contact the center.</span>`;console.warn("Payment settings:",error.message);return;}
- paymentSettings=data||{};
- const s=paymentSettings;
- $("publicPaymentContent").innerHTML=`
- <div class="payment-grid">
- <div class="payment-item"><small>Bank</small><strong>${esc(s.bank_name||"Not yet provided")}</strong></div>
- <div class="payment-item"><small>Account holder</small><strong>${esc(s.account_holder||"Not yet provided")}</strong></div>
- <div class="payment-item"><small>Account number</small><strong>${esc(s.account_number||"Not yet provided")}</strong></div>
- <div class="payment-item"><small>Registration fee</small><strong>${formatMoney(s.registration_fee)}</strong></div>
- <div class="payment-item"><small>Course fee</small><strong>${formatMoney(s.course_fee)}</strong></div>
- </div>
- ${s.payment_instructions?`<p style="font-size:13px;line-height:1.6;margin-bottom:0"><b>Payment instructions:</b><br>${esc(s.payment_instructions).replace(/\n/g,"<br>")}</p>`:""}
- <p style="font-size:12px;color:#80672e;margin-bottom:0">Please keep your transaction receipt. Payment confirmation procedures will be provided by the center.</p>`;
-}
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
 
-async function register(){
- const full_name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,english_level=$("regLevel").value;
- if(!full_name||!email||!password||!english_level)return msg("registerMsg","Please complete all four fields.");
- if(password.length<6)return msg("registerMsg","Password must be at least 6 characters.");
- msg("registerMsg","Creating your account…","success");
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,english_level,role:"student"}}});
- if(error)return msg("registerMsg",error.message);
- if(data.user){
-   if(data.session){
-     const {error:profileError}=await db.from("profiles").upsert({id:data.user.id,full_name,email,role:"student",status:"pending",english_level},{onConflict:"id"});
-     if(profileError)console.warn("Profile creation:",profileError.message);
-   }
-   msg("registerMsg",data.session?"Account created. Your account is waiting for administrator approval.":"Account created. Check your email to confirm it. Then sign in; your profile and English level will be saved when you sign in.","success");
- }else msg("registerMsg","Please check your email to confirm your account.","success");
-}
-async function login(){
- const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
- if(!email||!password)return msg("loginMsg","Enter your email and password.");
- msg("loginMsg","Signing in…","success");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return msg("loginMsg",error.message);
- await loadCurrentUser(data.user);
-}
-async function resetPassword(){
- const email=$("loginEmail").value.trim();if(!email)return msg("loginMsg","Enter your email address first.");
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});
- msg("loginMsg",error?error.message:"Password reset email sent. Check your inbox.",error?"error":"success");
-}
-async function loadCurrentUser(user){
- currentUser=user;
- const meta=user.user_metadata||{};
- const profilePayload={id:user.id,full_name:meta.full_name||user.email,email:user.email,role:meta.role==="admin"?"admin":"student",status:"pending",english_level:meta.english_level||null};
- let {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
- if(!data){
-   const {data:created,error:createError}=await db.from("profiles").upsert(profilePayload,{onConflict:"id"}).select("*").maybeSingle();
-   if(created)data=created;
-   if(createError)console.warn("Could not create profile:",createError.message);
- }
- currentProfile=data||profilePayload;
- if(error)console.warn("Profile lookup:",error.message);
- const level=currentProfile.english_level||meta.english_level;
- $("welcomeTitle").textContent=`Welcome, ${currentProfile.full_name||user.email}`;
- $("welcomeSub").textContent=`${currentProfile.role||"student"} account${level?" · English level: "+level:""}`;
- $("navAction").textContent="My Dashboard";$("navAction").onclick=showDashboard;
- showDashboard();
-}
-async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;$("navAction").textContent="Join Nexus";$("navAction").onclick=()=>openAuth("register");showHome();}
-function isAdmin(){return currentProfile?.role==="admin"&&currentProfile?.status==="approved";}
-function isStaff(){return ["admin","teacher"].includes(currentProfile?.role)&&currentProfile?.status==="approved";}
-function navItems(){let items=[["overview","Overview"],["courses","English Courses"],["attendance","Attendance"]];if(isStaff())items.push(["manage","Manage Courses"]);if(isAdmin())items.push(["users","User Management"],["payments","Payment Settings"]);return items;}
-function renderDashboard(){const items=navItems();$("sideNav").innerHTML=items.map(([id,label])=>`<button class="${currentTab===id?"active":""}" onclick="goTab('${id}')">${label}</button>`).join("")+`<button onclick="logout()">↪ Sign Out</button>`;renderTab();}
-function goTab(tab){currentTab=tab;renderDashboard();}
-async function renderTab(){
- const root=$("dashContent");root.innerHTML=`<div class="empty">Loading your learning space…</div>`;
- if(currentTab==="overview")return overview(root);
- if(currentTab==="courses")return coursesView(root);
- if(currentTab==="attendance")return attendanceView(root);
- if(currentTab==="manage")return manageView(root);
- if(currentTab==="users")return usersView(root);
- if(currentTab==="payments")return paymentSettingsView(root);
-}
-async function loadCourses(){
- const {data,error}=await db.from("courses").select("*").order("created_at",{ascending:false});
- if(error){console.error(error);allCourses=[];}else allCourses=data||[];
- const {data:l,error:le}=await db.from("lessons").select("*").order("lesson_order");
- if(le)console.error(le);allLessons=l||[];
-}
-async function overview(root){
- await loadCourses();
- const published=allCourses.filter(c=>c.is_published);
- const status=currentProfile?.status||"pending";
- const level=currentProfile?.english_level||currentUser?.user_metadata?.english_level||"Not set";
- root.innerHTML=`<div class="stat-grid"><div class="stat-card"><small>Account status</small><strong style="font-size:21px"><span class="pill ${esc(status)}">${esc(status)}</span></strong></div><div class="stat-card"><small>Published courses</small><strong>${published.length}</strong></div><div class="stat-card"><small>Your English level</small><strong style="font-size:20px">${esc(level)}</strong></div></div>
- <div class="panel" style="margin-top:20px"><h2>Your learning journey</h2>${status!=="approved"&&currentProfile?.role!=="student"?`<p>Your account is currently ${esc(status)}. Please contact the center administrator if you need help.</p>`:`<p>Welcome to Nexus! Choose a course, study a lesson and practice a little every day. Consistent practice is the key to progress.</p>`}<button class="btn btn-primary" onclick="goTab('courses')">Browse English Courses</button></div>
- <div class="panel"><h2>Start learning</h2><div class="course-grid">${BUILTIN.slice(0,3).map((b,i)=>`<article class="course-card"><div class="course-cover">${["🗣️","💡","📚"][i]}</div><div class="course-body"><span class="pill">${esc(b.category)}</span><h3>${esc(b.title)}</h3><p>${esc(b.level)} · Ready-to-study lesson</p><button class="btn btn-primary" onclick="openBuiltin(${i})">Open lesson</button></div></article>`).join("")}</div></div>`;
-}
-async function coursesView(root){
- await loadCourses();
- const dbCourses=allCourses.filter(c=>c.is_published);
- root.innerHTML=`<div class="panel"><div class="panel-head"><div><h2>English Learning Library</h2><p class="muted">Explore lessons from beginner to advanced.</p></div><select id="courseFilter" onchange="filterCourseCards()" style="padding:10px;border:1px solid var(--line);border-radius:9px"><option value="all">All categories</option>${CATEGORIES.map(c=>`<option>${esc(c[0])}</option>`).join("")}</select></div><div class="course-grid" id="courseCards">${courseCardHTML(dbCourses)}</div></div>
- <div class="panel"><h2>Built-in English Lessons</h2><p class="muted">These starter lessons are included with the website. They do not require database course records.</p><div class="course-grid">${BUILTIN.map((b,i)=>`<article class="course-card" data-category="${esc(b.category)}"><div class="course-cover">${CATEGORIES.find(c=>c[0]===b.category)?.[1]||"📘"}</div><div class="course-body"><span class="pill">${esc(b.category)}</span><h3>${esc(b.title)}</h3><div class="course-meta"><span>${esc(b.level)}</span><span>Study lesson</span></div><button class="btn btn-primary" style="margin-top:13px" onclick="openBuiltin(${i})">Open lesson</button></div></article>`).join("")}</div></div>`;
-}
-function courseCardHTML(courses){if(!courses.length)return `<div class="empty">No published database courses yet. Built-in lessons are available below.</div>`;return courses.map(c=>`<article class="course-card"><div class="course-cover">📘</div><div class="course-body"><span class="pill">${esc(c.category||"English")}</span><h3>${esc(c.title)}</h3><p>${esc(c.description||"Explore this English course.")}</p><div class="course-meta"><span>${allLessons.filter(l=>l.course_id===c.id&&l.is_published).length} lessons</span><span>Published</span></div><button class="btn btn-primary" style="margin-top:13px" onclick="openCourse('${c.id}')">View course</button></div></article>`).join("");}
-function filterCourseCards(){const val=$("courseFilter").value;document.querySelectorAll("#courseCards .course-card").forEach(card=>card.style.display=val==="all"||card.querySelector(".pill")?.textContent===val?"":"none");}
-function openBuiltin(i){const b=BUILTIN[i];$("dashContent").innerHTML=`<div class="panel"><button class="btn btn-outline" onclick="goTab('courses')">← Back to courses</button><p><span class="pill">${esc(b.category)}</span> <span class="pill">${esc(b.level)}</span></p><h2>${esc(b.title)}</h2><div class="lesson-content">${b.body}</div><button class="btn btn-primary" onclick="goTab('courses')">Finish lesson</button></div>`;}
-async function openCourse(id){
- const c=allCourses.find(x=>String(x.id)===String(id));if(!c)return;
- const lessons=allLessons.filter(l=>String(l.course_id)===String(id)&&l.is_published);
- $("dashContent").innerHTML=`<div class="panel"><button class="btn btn-outline" onclick="goTab('courses')">← Back to courses</button><h2>${esc(c.title)}</h2><p class="muted">${esc(c.description||"")}</p><h3>Lessons</h3><div class="lesson-list">${lessons.length?lessons.map((l,i)=>`<button onclick="openDbLesson('${l.id}')">${i+1}. ${esc(l.title)}</button>`).join(""):`<div class="empty">No published lessons in this course yet.</div>`}</div></div>`;
-}
-function openDbLesson(id){const l=allLessons.find(x=>String(x.id)===String(id));if(!l)return;$("dashContent").innerHTML=`<div class="panel"><button class="btn btn-outline" onclick="openCourse('${l.course_id}')">← Back to lessons</button><h2>${esc(l.title)}</h2><div class="lesson-content">${l.lesson_content||`<p>${esc(l.description||"Lesson content will be added by your teacher.")}</p>`}</div>${l.video_url?`<p><a href="${esc(l.video_url)}" target="_blank" rel="noopener">Open lesson video</a></p>`:""}${l.file_url?`<p><a href="${esc(l.file_url)}" target="_blank" rel="noopener">Open lesson file</a></p>`:""}</div>`;}
-async function attendanceView(root){
- const {data,error}=await db.from("attendance").select("*").eq("student_id",currentUser.id).order("attendance_date",{ascending:false});
- if(error){root.innerHTML=`<div class="panel"><h2>Attendance</h2><div class="message error">${esc(error.message)}</div><p class="muted">If attendance access is restricted, ask your administrator to check the existing table policies.</p></div>`;return;}
- root.innerHTML=`<div class="panel"><h2>My Attendance</h2><p class="muted">Your recorded attendance history.</p>${data?.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>${data.map(a=>`<tr><td>${esc(a.attendance_date)}</td><td><span class="pill ${esc(a.attendance_status)}">${esc(a.attendance_status)}</span></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No attendance records have been added yet.</div>`}</div>`;
-}
-async function manageView(root){
- if(!isStaff()){root.innerHTML=`<div class="panel"><h2>Access restricted</h2><p>Your staff account must be approved to manage courses.</p></div>`;return;}
- await loadCourses();
- root.innerHTML=`<div class="panel"><h2>Create a course</h2><div class="field"><label>Course title</label><input id="newCourseTitle" placeholder="e.g. Everyday American English"></div><div class="field"><label>Category</label><select id="newCourseCategory">${CATEGORIES.map(c=>`<option>${esc(c[0])}</option>`).join("")}</select></div><div class="field"><label>Description</label><textarea id="newCourseDesc" rows="3" placeholder="What will students learn?"></textarea></div><button class="btn btn-primary" onclick="createCourse()">Create course</button><div id="courseCreateMsg"></div></div>
- <div class="panel"><h2>Your course records</h2>${allCourses.length?`<div class="table-wrap"><table><thead><tr><th>Course</th><th>Category</th><th>Published</th><th>Actions</th></tr></thead><tbody>${allCourses.map(c=>`<tr><td>${esc(c.title)}</td><td>${esc(c.category||"")}</td><td>${c.is_published?"Yes":"No"}</td><td><div class="inline-actions"><button class="btn btn-outline" onclick="lessonForm('${c.id}')">Add lesson</button><button class="btn btn-outline" onclick="toggleCourse('${c.id}',${!c.is_published})">${c.is_published?"Unpublish":"Publish"}</button></div></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No courses created yet.</div>`}</div><div id="lessonFormArea"></div>`;
-}
-async function createCourse(){
- const title=$("newCourseTitle").value.trim(),category=$("newCourseCategory").value,description=$("newCourseDesc").value.trim();
- if(!title)return msg("courseCreateMsg","Enter a course title.");
- const {error}=await db.from("courses").insert({title,category,description,is_published:false,created_by:currentUser.id});
- if(error)return msg("courseCreateMsg",error.message);
- msg("courseCreateMsg","Course created. Add lessons below and publish when ready.","success");await manageView($("dashContent"));
-}
-function lessonForm(courseId){$("lessonFormArea").innerHTML=`<div class="panel"><h2>Add a lesson</h2><input type="hidden" id="lessonCourseId" value="${esc(courseId)}"><div class="field"><label>Lesson title</label><input id="lessonTitle" placeholder="Lesson title"></div><div class="field"><label>Short description</label><textarea id="lessonDesc" rows="2"></textarea></div><div class="field"><label>Lesson content (HTML supported)</label><textarea id="lessonContent" rows="8" placeholder="Write your lesson content here. Use headings, paragraphs and lists."></textarea></div><div class="field"><label>Video URL (optional)</label><input id="lessonVideo" placeholder="https://..."></div><div class="field"><label>File URL (optional)</label><input id="lessonFile" placeholder="https://..."></div><button class="btn btn-primary" onclick="createLesson()">Save lesson</button><div id="lessonCreateMsg"></div></div>`;}
-async function createLesson(){
- const course_id=$("lessonCourseId").value,title=$("lessonTitle").value.trim();if(!title)return msg("lessonCreateMsg","Enter a lesson title.");
- const {error}=await db.from("lessons").insert({course_id,title,description:$("lessonDesc").value.trim(),lesson_content:$("lessonContent").value,video_url:$("lessonVideo").value.trim()||null,file_url:$("lessonFile").value.trim()||null,lesson_order:allLessons.filter(l=>String(l.course_id)===String(course_id)).length+1,is_published:false});
- if(error)return msg("lessonCreateMsg",error.message);msg("lessonCreateMsg","Lesson saved successfully.","success");await manageView($("dashContent"));
-}
-async function toggleCourse(id,publish){const {error}=await db.from("courses").update({is_published:publish}).eq("id",id);if(error)alert(error.message);else await manageView($("dashContent"));}
-async function usersView(root){
- if(!isAdmin()){root.innerHTML=`<div class="panel"><h2>Access restricted</h2></div>`;return;}
- const {data,error}=await db.from("profiles").select("*").order("full_name");
- if(error){root.innerHTML=`<div class="panel"><h2>User Management</h2><div class="message error">${esc(error.message)}</div></div>`;return;}
- allProfiles=data||[];
- root.innerHTML=`<div class="panel"><h2>User Management</h2><p class="muted">Approve learners and manage teacher or administrator access.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>English Level</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>${allProfiles.map(p=>`<tr><td>${esc(p.full_name||"—")}</td><td>${esc(p.email||"")}</td><td>${esc(p.english_level||"—")}</td><td><select id="role_${p.id}"><option value="student" ${p.role==="student"?"selected":""}>student</option><option value="teacher" ${p.role==="teacher"?"selected":""}>teacher</option><option value="admin" ${p.role==="admin"?"selected":""}>admin</option></select></td><td><select id="status_${p.id}"><option value="pending" ${p.status==="pending"?"selected":""}>pending</option><option value="approved" ${p.status==="approved"?"selected":""}>approved</option><option value="rejected" ${p.status==="rejected"?"selected":""}>rejected</option></select></td><td><button class="btn btn-primary" onclick="saveUserAccess('${p.id}')">Save</button></td></tr>`).join("")}</tbody></table></div><div id="userMsg"></div></div>`;
-}
-async function saveUserAccess(userId){
- const role=$("role_"+userId).value,status=$("status_"+userId).value;
- const {error}=await db.rpc("admin_update_user_access",{target_user_id:userId,new_role:role,new_status:status});
- if(error){msg("userMsg",error.message);return;}
- msg("userMsg","User access updated.","success");await usersView($("dashContent"));
-}
-async function paymentSettingsView(root){
- if(!isAdmin()){root.innerHTML=`<div class="panel"><h2>Access restricted</h2><p>Only an approved administrator can edit payment information.</p></div>`;return;}
- const {data,error}=await db.from("nexus_payment_settings").select("*").eq("id",1).maybeSingle();
- if(error){root.innerHTML=`<div class="panel"><h2>Payment Settings</h2><div class="message error">${esc(error.message)}</div><p>Check the table and its Row Level Security policies.</p></div>`;return;}
- paymentSettings=data||{};
- const s=paymentSettings;
- root.innerHTML=`<div class="panel"><h2>Payment Settings</h2><p class="muted">These details appear below the login and registration forms. Only the approved admin account can update them.</p>
- <div class="field"><label>Bank name</label><input id="payBank" value="${esc(s.bank_name||"")}" placeholder="Enter bank name"></div>
- <div class="field"><label>Account holder</label><input id="payHolder" value="${esc(s.account_holder||"")}" placeholder="Enter account holder name"></div>
- <div class="field"><label>Account number</label><input id="payNumber" value="${esc(s.account_number||"")}" placeholder="Enter account number"></div>
- <div class="field"><label>Registration fee</label><input id="payRegFee" type="number" min="0" step="0.01" value="${Number(s.registration_fee||0)}"></div>
- <div class="field"><label>Course fee</label><input id="payCourseFee" type="number" min="0" step="0.01" value="${Number(s.course_fee||0)}"></div>
- <div class="field"><label>Currency</label><input id="payCurrency" maxlength="8" value="${esc(s.currency||"ETB")}" placeholder="ETB"></div>
- <div class="field"><label>Payment instructions</label><textarea id="payInstructions" rows="4" placeholder="Explain how students should make payment and keep their receipt.">${esc(s.payment_instructions||"")}</textarea></div>
- <button class="btn btn-primary" onclick="savePaymentSettings()">Save Payment Settings</button><div id="paymentMsg"></div></div>`;
-}
-async function savePaymentSettings(){
- if(!isAdmin())return;
- const registration_fee=Number($("payRegFee").value),course_fee=Number($("payCourseFee").value);
- if(!Number.isFinite(registration_fee)||registration_fee<0||!Number.isFinite(course_fee)||course_fee<0)return msg("paymentMsg","Fees must be valid numbers greater than or equal to zero.");
- const payload={id:1,bank_name:$("payBank").value.trim(),account_holder:$("payHolder").value.trim(),account_number:$("payNumber").value.trim(),registration_fee,course_fee,currency:$("payCurrency").value.trim()||"ETB",payment_instructions:$("payInstructions").value.trim(),updated_at:new Date().toISOString()};
- const {error}=await db.from("nexus_payment_settings").upsert(payload,{onConflict:"id"});
- if(error)return msg("paymentMsg",error.message);
- paymentSettings=payload;msg("paymentMsg","Payment settings saved successfully.","success");
-}
-async function markAttendance(studentId,date,status){
- const {error}=await db.from("attendance").upsert({student_id:studentId,attendance_date:date,attendance_status:status,marked_by:currentUser.id,marked_at:new Date().toISOString()},{onConflict:"student_id,attendance_date"});
- if(error)alert(error.message);else alert("Attendance saved.");
-}
-async function init(){
- await loadPaymentSettings();
- const {data:{session}}=await db.auth.getSession();
- if(session?.user)await loadCurrentUser(session.user);
- db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session?.user&&!currentUser)await loadCurrentUser(session.user);if(event==="SIGNED_OUT"){currentUser=null;currentProfile=null;showHome();}});
-}
-init();
+  menuToggle.textContent =
+    navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+    menuToggle.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
+
 </body>
 </html>
