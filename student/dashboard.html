@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102747">
+<title>Student Dashboard | Ethio American Language Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --navy:#102747;
+  --deep:#091a30;
+  --blue:#1765c1;
+  --light:#eaf3ff;
+  --text:#26364a;
+  --muted:#718096;
+  --border:#e3eaf2;
+  --white:#fff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:#f5f8fc;
+  line-height:1.6;
+}
+
+button {
+  font-family:inherit;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1200px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+header {
+  background:white;
+  box-shadow:0 3px 18px rgba(9,26,48,.06);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.nav {
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.logo-mark {
+  width:43px;
+  height:43px;
+  background:var(--blue);
+  color:white;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  font-size:24px;
+  font-weight:800;
+}
+
+.logo-text strong {
+  display:block;
+  font-family:'Manrope';
+  font-size:14px;
+  color:var(--navy);
+}
+
+.logo-text span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.student-name {
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.logout-btn {
+  border:1px solid #e5bebe;
+  background:white;
+  color:#b33b3b;
+  padding:9px 15px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.logout-btn:hover {
+  background:#fff1f1;
+}
+
+/* MAIN */
+main {
+  padding:35px 0 65px;
+}
+
+/* WELCOME */
+.welcome {
+  background:linear-gradient(120deg,#091a30,#174c87);
+  padding:35px;
+  border-radius:15px;
+  color:white;
+  margin-bottom:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+.welcome h1 {
+  font-family:'Manrope';
+  color:white;
+  font-size:clamp(24px,4vw,34px);
+  margin-bottom:8px;
+}
+
+.welcome p {
+  color:#d4e4f8;
+  font-size:14px;
+}
+
+.welcome-tag {
+  display:inline-block;
+  color:#b8d9ff;
+  background:rgba(255,255,255,.12);
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:14px;
+}
+
+/* PROFILE */
+.section-title {
+  color:var(--navy);
+  font-family:'Manrope';
+  font-size:21px;
+  margin-bottom:16px;
+}
+
+.profile-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-bottom:32px;
+}
+
+.profile-card {
+  background:white;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.profile-card span {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.profile-card strong {
+  color:var(--navy);
+  font-size:15px;
+  overflow-wrap:anywhere;
+}
+
+/* CONTENT PANELS */
+.panel {
+  background:white;
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin-bottom:27px;
+}
+
+.panel-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.panel-heading h2 {
+  font-family:'Manrope';
+  color:var(--navy);
+  font-size:21px;
+}
+
+.panel-heading p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* COURSES */
+.course-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.course-card {
+  border:1px solid var(--border);
+  border-radius:11px;
+  overflow:hidden;
+  background:white;
+  transition:.2s;
+}
+
+.course-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px rgba(16,39,71,.08);
+}
+
+.course-image {
+  height:145px;
+  background:linear-gradient(120deg,#dbeaff,#8db9ed);
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  color:var(--blue);
+  overflow:hidden;
+}
+
+.course-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.course-content {
+  padding:18px;
+}
+
+.course-content h3 {
+  font-family:'Manrope';
+  font-size:16px;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.course-content p {
+  color:var(--muted);
+  font-size:12px;
+  min-height:40px;
+  margin-bottom:15px;
+}
+
+.course-category {
+  display:inline-block;
+  background:var(--light);
+  color:var(--blue);
+  padding:5px 9px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.open-course {
+  width:100%;
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:11px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.open-course:hover {
+  background:#1053a3;
+}
+
+/* LESSONS */
+.lesson-list {
+  display:grid;
+  gap:12px;
+}
+
+.lesson-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:9px;
+}
+
+.lesson-item h3 {
+  color:var(--navy);
+  font-size:14px;
+  margin-bottom:4px;
+}
+
+.lesson-item p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.lesson-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.lesson-link {
+  background:var(--light);
+  color:var(--blue);
+  padding:8px 12px;
+  border:0;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.lesson-link:hover {
+  background:#d6e8ff;
+}
+
+/* ATTENDANCE */
+.attendance-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.attendance-card {
+  background:#f7faff;
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:9px;
+}
+
+.attendance-card span {
+  color:var(--muted);
+  font-size:12px;
+  display:block;
+}
+
+.attendance-card strong {
+  display:block;
+  color:var(--navy);
+  font-size:16px;
+  margin-top:5px;
+}
+
+/* EMPTY AND LOADING */
+.empty {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  background:#f7faff;
+  border-radius:9px;
+  font-size:13px;
+}
+
+.empty strong {
+  display:block;
+  color:var(--navy);
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+#loadingScreen {
+  position:fixed;
+  inset:0;
+  background:#f5f8fc;
+  z-index:999;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.loader {
+  width:40px;
+  height:40px;
+  border:4px solid #dbe9fa;
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 15px;
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+#accessError {
+  display:none;
+  color:#a52b2b;
+  background:#fff0f0;
+  padding:14px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+footer {
+  background:var(--deep);
+  color:#aebfd3;
+  text-align:center;
+  padding:23px 10px;
+  font-size:12px;
+}
+
+/* MOBILE */
+@media(max-width:800px) {
+  .course-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .profile-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .attendance-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  .nav {
+    min-height:68px;
+  }
+
+  .student-name {
+    display:none;
+  }
+
+  .welcome {
+    padding:25px 20px;
+  }
+
+  .course-grid,
+  .profile-grid,
+  .attendance-grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:18px;
+  }
+
+  .lesson-item {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .header-right {
+    gap:8px;
+  }
+
+  .logout-btn {
+    padding:8px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+  <div>
+    <div class="loader"></div>
+    <strong style="color:#102747;">Checking your student account...</strong>
+    <p style="color:#718096;font-size:13px;margin-top:6px;">Please wait.</p>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+
+    <a href="../index.html" class="logo">
+      <div class="logo-mark">E</div>
+      <div class="logo-text">
+        <strong>Ethio American</strong>
+        <span>STUDENT PORTAL</span>
+      </div>
+    </a>
+
+    <div class="header-right">
+      <span class="student-name" id="headerStudentName">Student</span>
+      <button class="logout-btn" id="logoutBtn">Log Out ↗</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div id="accessError"></div>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <div class="welcome-tag">STUDENT PORTAL</div>
+      <h1>Welcome back, <span id="welcomeName">Student</span>!</h1>
+      <p>Your English learning journey continues here. Explore your courses and keep improving every day.</p>
+    </section>
+
+    <!-- PROFILE -->
+    <h2 class="section-title">My Profile</h2>
+
+    <section class="profile-grid">
+
+      <div class="profile-card">
+        <span>Full Name</span>
+        <strong id="profileName">Loading...</strong>
+      </div>
+
+      <div class="profile-card">
+        <span>Email Address</span>
+        <strong id="profileEmail">Loading...</strong>
+      </div>
+
+      <div class="profile-card">
+        <span>English Level</span>
+        <strong id="profileLevel">Loading...</strong>
+      </div>
+
+    </section>
+
+    <!-- COURSES -->
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>My English Courses</h2>
+          <p>Explore the courses available to you.</p>
+        </div>
+      </div>
+
+      <div id="courseGrid" class="course-grid">
+        <div class="empty">Loading courses...</div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section class="panel" id="lessonsPanel" style="display:none;">
+      <div class="panel-heading">
+        <div>
+          <h2 id="lessonsTitle">Course Lessons</h2>
+          <p>Choose a lesson to continue learning.</p>
+        </div>
+        <button class="lesson-link" id="closeLessons">Close ×</button>
+      </div>
+
+      <div id="lessonList" class="lesson-list"></div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>My Attendance</h2>
+          <p>Your recorded attendance information.</p>
+        </div>
+      </div>
+
+      <div id="attendanceGrid" class="attendance-grid">
+        <div class="empty">Loading attendance...</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Ethio American Language Center. All Rights Reserved.
+</footer>
+
+<script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://gdawpyrjscrocjxdsphl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_V1ftP1gprlI0KJqeLD6e5w_Tl00butF";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const loadingScreen = document.getElementById("loadingScreen");
+
+function hideLoading() {
+  loadingScreen.style.display = "none";
+}
+
+function showAccessError(message) {
+  const box = document.getElementById("accessError");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+function safeText(value, fallback = "Not available") {
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return fallback;
+  }
+  return String(value);
+}
+
+function makeEmpty(message, title = "Nothing to display yet") {
+  const div = document.createElement("div");
+  div.className = "empty";
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  const paragraph = document.createElement("p");
+  paragraph.textContent = message;
+  div.append(strong, paragraph);
+  return div;
+}
+
+/* AUTHENTICATION AND PROFILE CHECK */
+async function initializeDashboard() {
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getSession();
+
+    if (authError) throw authError;
+
+    const user = authData.session?.user;
+
+    if (!user) {
+      window.location.replace("../login.html");
+      return;
+    }
+
+    const { data: profile, error: profileError } =
+      await supabaseClient
+        .from("profiles")
+        .select("id, full_name, email, role, status, english_level")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    if (!profile) {
+      await supabaseClient.auth.signOut();
+      window.location.replace("../login.html");
+      return;
+    }
+
+    const role = String(profile.role || "").toLowerCase();
+    const status = String(profile.status || "").toLowerCase();
+
+    if (role === "admin" && status === "approved") {
+      window.location.replace("../admin/dashboard.html");
+      return;
+    }
+
+    if (role !== "student" || status !== "approved") {
+      await supabaseClient.auth.signOut();
+      window.location.replace("../login.html");
+      return;
+    }
+
+    const name = safeText(profile.full_name, "Student");
+
+    document.getElementById("welcomeName").textContent =
+      name.split(" ")[0];
+
+    document.getElementById("headerStudentName").textContent = name;
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileEmail").textContent =
+      safeText(profile.email || user.email);
+
+    document.getElementById("profileLevel").textContent =
+      safeText(profile.english_level);
+
+    await Promise.all([
+      loadCourses(),
+      loadAttendance(user.id)
+    ]);
+
+    hideLoading();
+
+  } catch (error) {
+    console.error(error);
+    hideLoading();
+    showAccessError(
+      "We could not verify your account. Please log out and try again. If the problem continues, contact the administrator."
+    );
+  }
+}
+
+/* LOAD PUBLISHED COURSES */
+async function loadCourses() {
+  const grid = document.getElementById("courseGrid");
+  grid.replaceChildren();
+
+  try {
+    const { data: courses, error } = await supabaseClient
+      .from("courses")
+      .select("id, title, description, category, thumbnail_url")
+      .eq("is_published", true)
+      .order("created_at", { ascending:false });
+
+    if (error) throw error;
+
+    if (!courses || courses.length === 0) {
+      grid.appendChild(
+        makeEmpty(
+          "Your teachers have not published any courses yet.",
+          "No courses available"
+        )
+      );
+      return;
+    }
+
+    courses.forEach(course => {
+      const card = document.createElement("article");
+      card.className = "course-card";
+
+      const image = document.createElement("div");
+      image.className = "course-image";
+
+      if (course.thumbnail_url) {
+        const img = document.createElement("img");
+        img.src = course.thumbnail_url;
+        img.alt = safeText(course.title, "Course image");
+        img.loading = "lazy";
+        img.onerror = () => {
+          image.textContent = "📘";
+        };
+        image.appendChild(img);
+      } else {
+        image.textContent = "📘";
+      }
+
+      const content = document.createElement("div");
+      content.className = "course-content";
+
+      const category = document.createElement("span");
+      category.className = "course-category";
+      category.textContent = safeText(course.category, "ENGLISH COURSE");
+
+      const title = document.createElement("h3");
+      title.textContent = safeText(course.title);
+
+      const description = document.createElement("p");
+      description.textContent = safeText(
+        course.description,
+        "Explore this English learning course."
+      );
+
+      const button = document.createElement("button");
+      button.className = "open-course";
+      button.textContent = "View Lessons →";
+      button.addEventListener("click", () => {
+        loadLessons(course.id, course.title);
+      });
+
+      content.append(category, title, description, button);
+      card.append(image, content);
+      grid.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Course loading error:", error);
+    grid.appendChild(
+      makeEmpty(
+        "Courses could not be loaded. Please try again later.",
+        "Unable to load courses"
+      )
+    );
+  }
+}
+
+/* LOAD LESSONS FOR A COURSE */
+async function loadLessons(courseId, courseTitle) {
+  const panel = document.getElementById("lessonsPanel");
+  const list = document.getElementById("lessonList");
+
+  panel.style.display = "block";
+  document.getElementById("lessonsTitle").textContent =
+    safeText(courseTitle) + " — Lessons";
+
+  list.replaceChildren(
+    makeEmpty("Loading course lessons...", "Please wait")
+  );
+
+  panel.scrollIntoView({ behavior:"smooth", block:"start" });
+
+  try {
+    const { data: lessons, error } = await supabaseClient
+      .from("lessons")
+      .select("id, title, description, lesson_content, video_url, file_url, lesson_order")
+      .eq("course_id", courseId)
+      .eq("is_published", true)
+      .order("lesson_order", { ascending:true });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!lessons || lessons.length === 0) {
+      list.appendChild(
+        makeEmpty(
+          "No published lessons are available in this course yet.",
+          "No lessons available"
+        )
+      );
+      return;
+    }
+
+    lessons.forEach((lesson, index) => {
+      const item = document.createElement("article");
+      item.className = "lesson-item";
+
+      const info = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent =
+        (index + 1) + ". " + safeText(lesson.title, "Untitled lesson");
+
+      const description = document.createElement("p");
+      description.textContent = safeText(
+        lesson.description,
+        "Open this lesson to begin learning."
+      );
+
+      info.append(title, description);
+
+      const actions = document.createElement("div");
+      actions.className = "lesson-actions";
+
+      if (lesson.lesson_content) {
+        const readButton = document.createElement("button");
+        readButton.className = "lesson-link";
+        readButton.textContent = "Read Lesson";
+        readButton.addEventListener("click", () => {
+          showLessonContent(lesson);
+        });
+        actions.appendChild(readButton);
+      }
+
+      if (lesson.video_url) {
+        const videoButton = document.createElement("button");
+        videoButton.className = "lesson-link";
+        videoButton.textContent = "Watch Video";
+        videoButton.addEventListener("click", () => {
+          window.open(lesson.video_url, "_blank", "noopener");
+        });
+        actions.appendChild(videoButton);
+      }
+
+      if (lesson.file_url) {
+        const fileButton = document.createElement("button");
+        fileButton.className = "lesson-link";
+        fileButton.textContent = "Open Material";
+        fileButton.addEventListener("click", () => {
+          window.open(lesson.file_url, "_blank", "noopener");
+        });
+        actions.appendChild(fileButton);
+      }
+
+      if (actions.children.length === 0) {
+        const unavailable = document.createElement("span");
+        unavailable.className = "lesson-link";
+        unavailable.textContent = "Content coming soon";
+        actions.appendChild(unavailable);
+      }
+
+      item.append(info, actions);
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("Lesson loading error:", error);
+    list.replaceChildren(
+      makeEmpty(
+        "We could not load these lessons. Please try again.",
+        "Unable to load lessons"
+      )
+    );
+  }
+}
+
+/* DISPLAY LESSON CONTENT */
+function showLessonContent(lesson) {
+  const content = String(lesson.lesson_content || "");
+
+  const modal = document.createElement("div");
+  modal.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(9,26,48,.75);
+    display:grid;
+    place-items:center;
+    padding:18px;
+  `;
+
+  const box = document.createElement("div");
+  box.style.cssText = `
+    width:min(750px,100%);
+    max-height:85vh;
+    overflow:auto;
+    background:white;
+    border-radius:14px;
+    padding:25px;
+  `;
+
+  const heading = document.createElement("h2");
+  heading.textContent = safeText(lesson.title);
+  heading.style.cssText =
+    "color:#102747;font-family:Manrope;margin-bottom:18px;";
+
+  const body = document.createElement("div");
+  body.textContent = content;
+  body.style.cssText =
+    "white-space:pre-wrap;overflow-wrap:anywhere;color:#26364a;font-size:14px;";
+
+  const close = document.createElement("button");
+  close.textContent = "Close";
+  close.style.cssText = `
+    margin-top:22px;
+    background:#1765c1;
+    color:white;
+    border:0;
+    padding:11px 22px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:700;
+  `;
+
+  close.addEventListener("click", () => modal.remove());
+
+  box.append(heading, body, close);
+  modal.appendChild(box);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.remove();
+  });
+
+  document.body.appendChild(modal);
+}
+
+/* LOAD ATTENDANCE */
+async function loadAttendance(studentId) {
+  const grid = document.getElementById("attendanceGrid");
+  grid.replaceChildren();
+
+  try {
+    const { data: records, error } = await supabaseClient
+      .from("attendance")
+      .select("attendance_date, attendance_status")
+      .eq("student_id", studentId)
+      .order("attendance_date", { ascending:false });
+
+    if (error) throw error;
+
+    if (!records || records.length === 0) {
+      grid.appendChild(
+        makeEmpty(
+          "Your attendance records will appear here when they are added.",
+          "No attendance records yet"
+        )
+      );
+      return;
+    }
+
+    const total = records.length;
+
+    const present = records.filter(record =>
+      String(record.attendance_status || "").toLowerCase() === "present"
+    ).length;
+
+    const absent = records.filter(record =>
+      String(record.attendance_status || "").toLowerCase() === "absent"
+    ).length;
+
+    const cards = [
+      { label:"Total Records", value:total },
+      { label:"Present", value:present },
+      { label:"Absent", value:absent }
+    ];
+
+    cards.forEach(card => {
+      const item = document.createElement("div");
+      item.className = "attendance-card";
+
+      const label = document.createElement("span");
+      label.textContent = card.label;
+
+      const value = document.createElement("strong");
+      value.textContent = card.value;
+
+      item.append(label, value);
+      grid.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("Attendance loading error:", error);
+    grid.appendChild(
+      makeEmpty(
+        "Attendance could not be loaded. Please try again later.",
+        "Attendance unavailable"
+      )
+    );
+  }
+}
+
+/* LOGOUT */
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const button = document.getElementById("logoutBtn");
+  button.disabled = true;
+  button.textContent = "Logging out...";
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    console.error(error);
+    button.disabled = false;
+    button.textContent = "Log Out ↗";
+    alert("Unable to log out. Please try again.");
+    return;
+  }
+
+  window.location.replace("../login.html");
+});
+
+document.getElementById("closeLessons").addEventListener("click", () => {
+  document.getElementById("lessonsPanel").style.display = "none";
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* START */
+initializeDashboard();
+</script>
+
+</body>
+</html>
