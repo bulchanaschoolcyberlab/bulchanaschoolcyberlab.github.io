@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102747">
+<title>Admin Dashboard | Ethio American Language Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f3f6fb;color:#24364b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#102747;color:white;padding:25px 17px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px}
+.logo{width:42px;height:42px;border-radius:12px;background:#1765c1;display:grid;place-items:center;font-size:23px;font-weight:800}
+.brand strong{font-family:Manrope;font-size:14px;display:block}
+.brand small{font-size:10px;color:#a8bdd8}
+.nav-title{font-size:10px;color:#8da4c2;font-weight:800;padding:15px 10px 8px;text-transform:uppercase;letter-spacing:1px}
+.nav button{width:100%;border:0;background:transparent;color:#c3d1e3;padding:12px 13px;border-radius:9px;text-align:left;font-size:13px;margin:2px 0}
+.nav button:hover,.nav button.active{background:#1765c1;color:white}
+.sidebar-bottom{margin-top:35px;border-top:1px solid #ffffff20;padding-top:18px}
+.sidebar-bottom button{width:100%;background:transparent;color:#c3d1e3;border:0;text-align:left;padding:12px;font-size:13px}
+.main{flex:1;min-width:0}
+.topbar{height:76px;background:white;border-bottom:1px solid #e6ebf2;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.topbar h2{font-family:Manrope;font-size:19px;color:#102747}
+.admin-info{font-size:12px;color:#718096}
+.content{padding:30px;max-width:1250px;margin:auto}
+.welcome{margin-bottom:25px}
+.welcome h1{font-family:Manrope;font-size:24px;color:#102747}
+.welcome p{font-size:13px;color:#718096;margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:25px}
+.stat{background:white;border:1px solid #e6ebf2;border-radius:13px;padding:20px}
+.stat small{color:#718096;font-size:12px}
+.stat strong{display:block;font-family:Manrope;font-size:27px;color:#102747;margin-top:9px}
+.panel{display:none}
+.panel.active{display:block}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.section-head h2{font-family:Manrope;color:#102747;font-size:20px}
+.card{background:white;border:1px solid #e6ebf2;border-radius:13px;padding:22px;margin-bottom:18px}
+.card h3{font-size:15px;color:#102747;margin-bottom:17px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #edf0f5;font-size:12px}
+th{color:#718096;font-weight:700;background:#f8fafd}
+td{color:#34465d}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce4ee;border-radius:8px;background:white;font-size:13px;outline:none;color:#34465d}
+input:focus,select:focus,textarea:focus{border-color:#1765c1}
+textarea{min-height:90px;resize:vertical}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:700;margin-bottom:7px;color:#52657c}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.btn{border:0;border-radius:8px;padding:10px 15px;background:#1765c1;color:white;font-size:12px;font-weight:700}
+.btn:hover{background:#1055a7}
+.btn.secondary{background:#edf3fa;color:#31516f}
+.btn.danger{background:#fff0f0;color:#b52c2c}
+.btn.success{background:#e8f7ef;color:#147447}
+.btn.small{padding:7px 10px;font-size:11px;margin:2px}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#edf3fa;color:#31516f}
+.badge.approved{background:#e8f7ef;color:#147447}
+.badge.pending{background:#fff5df;color:#93640c}
+.badge.rejected{background:#fff0f0;color:#b52c2c}
+.notice{padding:12px 14px;border-radius:8px;font-size:12px;margin-bottom:15px;display:none;line-height:1.5}
+.notice.error{display:block;background:#fff0f0;color:#b52c2c}
+.notice.success{display:block;background:#e8f7ef;color:#147447}
+.empty{padding:25px;text-align:center;color:#8290a2;font-size:13px}
+.search{max-width:300px}
+.hidden{display:none!important}
+#loading{padding:70px 20px;text-align:center;color:#718096}
+@media(max-width:850px){
+ .sidebar{width:190px}
+ .content{padding:20px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:15px}
+ .brand{padding-bottom:12px}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav-title,.sidebar-bottom{display:none}
+ .nav button{white-space:nowrap;width:auto;padding:10px}
+ .topbar{height:60px;padding:0 16px}
+ .topbar h2{font-size:16px}
+ .admin-info{font-size:10px}
+ .content{padding:16px}
+ .welcome h1{font-size:21px}
+ .stats{gap:10px}
+ .stat{padding:15px}
+ .stat strong{font-size:23px}
+ .form-grid{grid-template-columns:1fr}
+ .card{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="loading">Verifying administrator account...</div>
+
+<div class="layout hidden" id="app">
+<aside class="sidebar">
+ <div class="brand">
+  <div class="logo">E</div>
+  <div>
+   <strong>Ethio American</strong>
+   <small>Language Center</small>
+  </div>
+ </div>
+
+ <div class="nav-title">Main Menu</div>
+ <nav class="nav">
+  <button class="active" data-panel="overview">▦ Overview</button>
+  <button data-panel="students">♙ Students</button>
+  <button data-panel="courses">▤ Courses</button>
+  <button data-panel="lessons">▣ Lessons</button>
+  <button data-panel="attendance">✓ Attendance</button>
+  <button data-panel="payments">＄ Payment Settings</button>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <button id="logoutBtn">↪ Sign Out</button>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <h2>Administrator Dashboard</h2>
+  <div class="admin-info" id="adminName">Administrator</div>
+ </header>
+
+ <div class="content">
+
+ <section class="welcome">
+  <h1>Welcome, School Administrator</h1>
+  <p>Manage your students, courses and language center activities.</p>
+ </section>
+
+ <div id="notice" class="notice"></div>
+
+ <section class="panel active" id="overview">
+  <div class="stats">
+   <div class="stat"><small>Total Students</small><strong id="totalStudents">—</strong></div>
+   <div class="stat"><small>Approved Students</small><strong id="approvedStudents">—</strong></div>
+   <div class="stat"><small>Total Courses</small><strong id="totalCourses">—</strong></div>
+   <div class="stat"><small>Total Lessons</small><strong id="totalLessons">—</strong></div>
+  </div>
+
+  <div class="card">
+   <h3>Administrator Control Center</h3>
+   <p style="font-size:13px;color:#718096;line-height:1.8">
+    Use the menu to manage student registrations, publish courses, organize lessons,
+    record attendance and update payment information.
+   </p>
+  </div>
+ </section>
+
+ <section class="panel" id="students">
+  <div class="section-head">
+   <h2>Student Management</h2>
+   <input class="search" id="studentSearch" placeholder="Search students...">
+  </div>
+  <div class="card">
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Full Name</th><th>Email</th><th>English Level</th><th>Status</th><th>Actions</th></tr></thead>
+     <tbody id="studentsTable"><tr><td colspan="5">Loading students...</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="courses">
+  <div class="section-head">
+   <h2>Course Management</h2>
+   <button class="btn" id="newCourseBtn">+ Add Course</button>
+  </div>
+
+  <div class="card hidden" id="courseFormCard">
+   <h3 id="courseFormTitle">Add New Course</h3>
+   <form id="courseForm">
+    <input type="hidden" id="courseId">
+    <div class="field"><label>Course Title</label><input id="courseTitle" required></div>
+    <div class="field"><label>Description</label><textarea id="courseDescription"></textarea></div>
+    <div class="form-grid">
+     <div class="field"><label>Category</label><input id="courseCategory" placeholder="e.g. English"></div>
+     <div class="field"><label>Thumbnail URL</label><input id="courseThumbnail" type="url" placeholder="https://..."></div>
+    </div>
+    <label style="font-size:12px;display:flex;gap:8px;align-items:center;margin-bottom:15px">
+     <input type="checkbox" id="coursePublished" style="width:auto"> Publish this course
+    </label>
+    <button class="btn" type="submit" id="saveCourseBtn">Save Course</button>
+    <button class="btn secondary" type="button" id="cancelCourseBtn">Cancel</button>
+   </form>
+  </div>
+
+  <div class="card">
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Course</th><th>Category</th><th>Published</th><th>Actions</th></tr></thead>
+     <tbody id="coursesTable"><tr><td colspan="4">Loading courses...</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="lessons">
+  <div class="section-head">
+   <h2>Lesson Management</h2>
+   <button class="btn" id="newLessonBtn">+ Add Lesson</button>
+  </div>
+
+  <div class="card hidden" id="lessonFormCard">
+   <h3 id="lessonFormTitle">Add New Lesson</h3>
+   <form id="lessonForm">
+    <input type="hidden" id="lessonId">
+    <div class="field"><label>Course</label><select id="lessonCourse" required><option value="">Select course</option></select></div>
+    <div class="field"><label>Lesson Title</label><input id="lessonTitle" required></div>
+    <div class="field"><label>Description</label><textarea id="lessonDescription"></textarea></div>
+    <div class="field"><label>Lesson Content</label><textarea id="lessonContent"></textarea></div>
+    <div class="form-grid">
+     <div class="field"><label>Video URL</label><input type="url" id="lessonVideo"></div>
+     <div class="field"><label>File URL</label><input type="url" id="lessonFile"></div>
+    </div>
+    <div class="form-grid">
+     <div class="field"><label>Lesson Order</label><input type="number" id="lessonOrder" min="1" value="1"></div>
+     <div class="field"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lessonPublished" style="width:auto"> Publish lesson</label></div>
+    </div>
+    <button class="btn" type="submit" id="saveLessonBtn">Save Lesson</button>
+    <button class="btn secondary" type="button" id="cancelLessonBtn">Cancel</button>
+   </form>
+  </div>
+
+  <div class="card">
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Lesson</th><th>Course</th><th>Order</th><th>Published</th><th>Actions</th></tr></thead>
+     <tbody id="lessonsTable"><tr><td colspan="5">Loading lessons...</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="attendance">
+  <div class="section-head"><h2>Attendance Management</h2></div>
+  <div class="card">
+   <h3>Record Student Attendance</h3>
+   <form id="attendanceForm">
+    <div class="form-grid">
+     <div class="field"><label>Student</label><select id="attendanceStudent" required><option value="">Select student</option></select></div>
+     <div class="field"><label>Date</label><input type="date" id="attendanceDate" required></div>
+    </div>
+    <div class="field"><label>Attendance Status</label>
+     <select id="attendanceStatus" required>
+      <option value="present">Present</option>
+      <option value="absent">Absent</option>
+      <option value="late">Late</option>
+     </select>
+    </div>
+    <button class="btn" type="submit" id="saveAttendanceBtn">Save Attendance</button>
+   </form>
+  </div>
+  <div class="card">
+   <h3>Recent Attendance Records</h3>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Student</th><th>Date</th><th>Status</th><th>Recorded</th></tr></thead>
+     <tbody id="attendanceTable"><tr><td colspan="4">Loading attendance...</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel" id="payments">
+  <div class="section-head"><h2>Payment Settings</h2></div>
+  <div class="card">
+   <h3>Student Payment Information</h3>
+   <p style="font-size:12px;color:#718096;margin-bottom:20px;line-height:1.6">
+    These details can be displayed to students on the registration and login pages.
+   </p>
+   <form id="paymentForm">
+    <div class="form-grid">
+     <div class="field"><label>Bank Name</label><input id="bankName"></div>
+     <div class="field"><label>Account Holder</label><input id="accountHolder"></div>
+     <div class="field"><label>Account Number</label><input id="accountNumber"></div>
+     <div class="field"><label>Currency</label><input id="currency" value="ETB"></div>
+     <div class="field"><label>Registration Fee</label><input type="number" id="registrationFee" min="0" step="0.01"></div>
+     <div class="field"><label>Course Fee</label><input type="number" id="courseFee" min="0" step="0.01"></div>
+    </div>
+    <div class="field"><label>Payment Instructions</label><textarea id="paymentInstructions"></textarea></div>
+    <button class="btn" type="submit" id="savePaymentBtn">Save Payment Settings</button>
+   </form>
+  </div>
+ </section>
+
+ </div>
+</main>
+</div>
+
+<script>
+const db=window.supabase.createClient(
+ "https://gdawpyrjscrocjxdsphl.supabase.co",
+ "sb_publishable_V1ftP1gprlI0KJqeLD6e5w_Tl00butF"
+);
+
+let currentUser=null;
+let students=[];
+let courses=[];
+let lessons=[];
+
+const $=id=>document.getElementById(id);
+
+function notify(text,type="success"){
+ const box=$("notice");
+ box.textContent=text;
+ box.className="notice "+type;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function dateToday(){
+ return new Date().toISOString().slice(0,10);
+}
+
+async function start(){
+ const {data,error}=await db.auth.getSession();
+ if(error||!data.session){
+  window.location.replace("../admin-login.html");
+  return;
+ }
+
+ currentUser=data.session.user;
+
+ const {data:profile,error:profileError}=await db
+  .from("profiles")
+  .select("id,full_name,email,role,status")
+  .eq("id",currentUser.id)
+  .single();
+
+ if(profileError||!profile||profile.role!=="admin"||profile.status!=="approved"){
+  await db.auth.signOut();
+  window.location.replace("../admin-login.html");
+  return;
+ }
+
+ $("adminName").textContent=profile.full_name||"Administrator";
+ $("loading").classList.add("hidden");
+ $("app").classList.remove("hidden");
+
+ $("attendanceDate").value=dateToday();
+
+ await refreshAll();
+}
+
+async function refreshAll(){
+ await Promise.all([
+  loadStudents(),
+  loadCourses(),
+  loadLessons(),
+  loadPaymentSettings(),
+  loadAttendance()
+ ]);
+ updateStats();
+}
+
+async function loadStudents(){
+ const {data,error}=await db.from("profiles")
+  .select("id,full_name,email,role,status,english_level")
+  .eq("role","student")
+  .order("full_name");
+
+ if(error){notify("Could not load students: "+error.message,"error");return;}
+
+ students=data||[];
+ renderStudents();
+ fillStudentOptions();
+ updateStats();
+}
+
+function renderStudents(){
+ const search=$("studentSearch").value.toLowerCase();
+ const filtered=students.filter(s=>
+  (s.full_name||"").toLowerCase().includes(search)||
+  (s.email||"").toLowerCase().includes(search)
+ );
+
+ $("studentsTable").innerHTML=filtered.length?filtered.map(s=>{
+  const status=(s.status||"pending").toLowerCase();
+  const badge=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
+  return `<tr>
+   <td>${esc(s.full_name)}</td>
+   <td>${esc(s.email)}</td>
+   <td>${esc(s.english_level||"Not set")}</td>
+   <td><span class="badge ${badge}">${esc(s.status||"Pending")}</span></td>
+   <td><div class="actions">
+    <button class="btn small success" onclick="changeStudentStatus('${s.id}','approved')">Approve</button>
+    <button class="btn small danger" onclick="changeStudentStatus('${s.id}','rejected')">Reject</button>
+   </div></td>
+  </tr>`;
+ }).join(""):'<tr><td colspan="5" class="empty">No students found.</td></tr>';
+}
+
+async function changeStudentStatus(id,status){
+ if(!confirm("Change this student's status to "+status+"?"))return;
+
+ const {error}=await db.from("profiles")
+  .update({status})
+  .eq("id",id)
+  .eq("role","student");
+
+ if(error){notify("Student update failed: "+error.message,"error");return;}
+
+ notify("Student status updated.");
+ await loadStudents();
+}
+
+$("studentSearch").addEventListener("input",renderStudents);
+
+async function loadCourses(){
+ const {data,error}=await db.from("courses")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){notify("Could not load courses: "+error.message,"error");return;}
+
+ courses=data||[];
+ renderCourses();
+ fillCourseOptions();
+ updateStats();
+}
+
+function renderCourses(){
+ $("coursesTable").innerHTML=courses.length?courses.map(c=>`
+ <tr>
+  <td>${esc(c.title)}</td>
+  <td>${esc(c.category||"—")}</td>
+  <td><span class="badge ${c.is_published?"approved":"pending"}">${c.is_published?"Published":"Draft"}</span></td>
+  <td><div class="actions">
+   <button class="btn small secondary" onclick="editCourse('${c.id}')">Edit</button>
+   <button class="btn small danger" onclick="deleteCourse('${c.id}')">Delete</button>
+  </div></td>
+ </tr>`).join(""):'<tr><td colspan="4" class="empty">No courses created yet.</td></tr>';
+}
+
+function fillCourseOptions(){
+ $("lessonCourse").innerHTML='<option value="">Select course</option>'+
+ courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
+}
+
+$("newCourseBtn").onclick=()=>{
+ $("courseForm").reset();
+ $("courseId").value="";
+ $("courseFormTitle").textContent="Add New Course";
+ $("courseFormCard").classList.remove("hidden");
+};
+
+$("cancelCourseBtn").onclick=()=>$("courseFormCard").classList.add("hidden");
+
+function editCourse(id){
+ const c=courses.find(x=>x.id===id);
+ if(!c)return;
+
+ $("courseId").value=c.id;
+ $("courseTitle").value=c.title||"";
+ $("courseDescription").value=c.description||"";
+ $("courseCategory").value=c.category||"";
+ $("courseThumbnail").value=c.thumbnail_url||"";
+ $("coursePublished").checked=!!c.is_published;
+ $("courseFormTitle").textContent="Edit Course";
+ $("courseFormCard").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("courseForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const id=$("courseId").value;
+
+ const values={
+  title:$("courseTitle").value.trim(),
+  description:$("courseDescription").value.trim(),
+  category:$("courseCategory").value.trim(),
+  thumbnail_url:$("courseThumbnail").value.trim()||null,
+  is_published:$("coursePublished").checked
+ };
+
+ $("saveCourseBtn").disabled=true;
+
+ let result;
+ if(id){
+  result=await db.from("courses").update(values).eq("id",id);
+ }else{
+  result=await db.from("courses").insert({...values,created_by:currentUser.id});
+ }
+
+ $("saveCourseBtn").disabled=false;
+
+ if(result.error){notify("Course save failed: "+result.error.message,"error");return;}
+
+ $("courseFormCard").classList.add("hidden");
+ $("courseForm").reset();
+ notify("Course saved successfully.");
+ await loadCourses();
+});
+
+async function deleteCourse(id){
+ if(!confirm("Delete this course? Existing lessons may prevent deletion."))return;
+ const {error}=await db.from("courses").delete().eq("id",id);
+ if(error){notify("Course deletion failed: "+error.message,"error");return;}
+ notify("Course deleted.");
+ await loadCourses();
+}
+
+async function loadLessons(){
+ const {data,error}=await db.from("lessons")
+  .select("*,courses(title)")
+  .order("lesson_order");
+
+ if(error){notify("Could not load lessons: "+error.message,"error");return;}
+
+ lessons=data||[];
+ renderLessons();
+ updateStats();
+}
+
+function renderLessons(){
+ $("lessonsTable").innerHTML=lessons.length?lessons.map(l=>`
+ <tr>
+  <td>${esc(l.title)}</td>
+  <td>${esc(l.courses?.title||"Course")}</td>
+  <td>${esc(l.lesson_order)}</td>
+  <td><span class="badge ${l.is_published?"approved":"pending"}">${l.is_published?"Published":"Draft"}</span></td>
+  <td><div class="actions">
+   <button class="btn small secondary" onclick="editLesson('${l.id}')">Edit</button>
+   <button class="btn small danger" onclick="deleteLesson('${l.id}')">Delete</button>
+  </div></td>
+ </tr>`).join(""):'<tr><td colspan="5" class="empty">No lessons created yet.</td></tr>';
+}
+
+$("newLessonBtn").onclick=()=>{
+ if(!courses.length){notify("Create a course first.","error");return;}
+ $("lessonForm").reset();
+ $("lessonId").value="";
+ $("lessonOrder").value=1;
+ $("lessonFormTitle").textContent="Add New Lesson";
+ $("lessonFormCard").classList.remove("hidden");
+};
+
+$("cancelLessonBtn").onclick=()=>$("lessonFormCard").classList.add("hidden");
+
+function editLesson(id){
+ const l=lessons.find(x=>x.id===id);
+ if(!l)return;
+
+ $("lessonId").value=l.id;
+ $("lessonCourse").value=l.course_id;
+ $("lessonTitle").value=l.title||"";
+ $("lessonDescription").value=l.description||"";
+ $("lessonContent").value=l.lesson_content||"";
+ $("lessonVideo").value=l.video_url||"";
+ $("lessonFile").value=l.file_url||"";
+ $("lessonOrder").value=l.lesson_order||1;
+ $("lessonPublished").checked=!!l.is_published;
+ $("lessonFormTitle").textContent="Edit Lesson";
+ $("lessonFormCard").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("lessonForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const id=$("lessonId").value;
+
+ const values={
+  course_id:$("lessonCourse").value,
+  title:$("lessonTitle").value.trim(),
+  description:$("lessonDescription").value.trim(),
+  lesson_content:$("lessonContent").value,
+  video_url:$("lessonVideo").value.trim()||null,
+  file_url:$("lessonFile").value.trim()||null,
+  lesson_order:Number($("lessonOrder").value)||1,
+  is_published:$("lessonPublished").checked
+ };
+
+ $("saveLessonBtn").disabled=true;
+
+ const result=id
+  ?await db.from("lessons").update(values).eq("id",id)
+  :await db.from("lessons").insert(values);
+
+ $("saveLessonBtn").disabled=false;
+
+ if(result.error){notify("Lesson save failed: "+result.error.message,"error");return;}
+
+ $("lessonFormCard").classList.add("hidden");
+ notify("Lesson saved successfully.");
+ await loadLessons();
+});
+
+async function deleteLesson(id){
+ if(!confirm("Delete this lesson?"))return;
+ const {error}=await db.from("lessons").delete().eq("id",id);
+ if(error){notify("Lesson deletion failed: "+error.message,"error");return;}
+ notify("Lesson deleted.");
+ await loadLessons();
+}
+
+function fillStudentOptions(){
+ $("attendanceStudent").innerHTML='<option value="">Select student</option>'+
+ students.filter(s=>s.status==="approved").map(s=>
+ `<option value="${s.id}">${esc(s.full_name||s.email)}</option>`
+ ).join("");
+}
+
+async function loadAttendance(){
+ const {data,error}=await db.from("attendance")
+  .select("student_id,attendance_date,attendance_status,marked_at,profiles(full_name,email)")
+  .order("attendance_date",{ascending:false})
+  .limit(50);
+
+ if(error){
+  $("attendanceTable").innerHTML='<tr><td colspan="4" class="empty">Attendance could not be loaded. Check your table relationships and permissions.</td></tr>';
+  return;
+ }
+
+ $("attendanceTable").innerHTML=data?.length?data.map(a=>`
+ <tr>
+  <td>${esc(a.profiles?.full_name||a.profiles?.email||a.student_id)}</td>
+  <td>${esc(a.attendance_date)}</td>
+  <td>${esc(a.attendance_status)}</td>
+  <td>${esc(a.marked_at?new Date(a.marked_at).toLocaleString():"—")}</td>
+ </tr>`).join(""):'<tr><td colspan="4" class="empty">No attendance records yet.</td></tr>';
+}
+
+$("attendanceForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const values={
+  student_id:$("attendanceStudent").value,
+  attendance_date:$("attendanceDate").value,
+  attendance_status:$("attendanceStatus").value,
+  marked_by:currentUser.id
+ };
+
+ $("saveAttendanceBtn").disabled=true;
+ const {error}=await db.from("attendance").insert(values);
+ $("saveAttendanceBtn").disabled=false;
+
+ if(error){notify("Attendance could not be saved: "+error.message,"error");return;}
+
+ notify("Attendance recorded.");
+ await loadAttendance();
+});
+
+async function loadPaymentSettings(){
+ const {data,error}=await db.from("nexus_payment_settings")
+  .select("*").eq("id",1).maybeSingle();
+
+ if(error){notify("Payment settings could not be loaded: "+error.message,"error");return;}
+
+ if(!data)return;
+
+ $("bankName").value=data.bank_name||"";
+ $("accountHolder").value=data.account_holder||"";
+ $("accountNumber").value=data.account_number||"";
+ $("currency").value=data.currency||"ETB";
+ $("registrationFee").value=data.registration_fee??"";
+ $("courseFee").value=data.course_fee??"";
+ $("paymentInstructions").value=data.payment_instructions||"";
+}
+
+$("paymentForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const values={
+  id:1,
+  bank_name:$("bankName").value.trim(),
+  account_holder:$("accountHolder").value.trim(),
+  account_number:$("accountNumber").value.trim(),
+  currency:$("currency").value.trim()||"ETB",
+  registration_fee:Number($("registrationFee").value)||0,
+  course_fee:Number($("courseFee").value)||0,
+  payment_instructions:$("paymentInstructions").value.trim(),
+  updated_at:new Date().toISOString()
+ };
+
+ $("savePaymentBtn").disabled=true;
+
+ const {error}=await db.from("nexus_payment_settings").upsert(values,{onConflict:"id"});
+
+ $("savePaymentBtn").disabled=false;
+
+ if(error){notify("Payment settings could not be saved: "+error.message,"error");return;}
+
+ notify("Payment settings saved successfully.");
+});
+
+function updateStats(){
+ $("totalStudents").textContent=students.length;
+ $("approvedStudents").textContent=students.filter(s=>s.status==="approved").length;
+ $("totalCourses").textContent=courses.length;
+ $("totalLessons").textContent=lessons.length;
+}
+
+document.querySelectorAll(".nav button[data-panel]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+
+  button.classList.add("active");
+  $(button.dataset.panel).classList.add("active");
+  $("notice").className="notice";
+ });
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ await db.auth.signOut();
+ window.location.replace("../admin-login.html");
+});
+
+start();
+</script>
+</body>
+</html>
