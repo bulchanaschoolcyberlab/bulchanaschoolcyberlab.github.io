@@ -40,6 +40,10 @@ button{
 }
 button:hover{background:#1055a7}
 button:disabled{opacity:.6;cursor:wait}
+.forgot{
+ display:block;text-align:right;margin-top:-8px;margin-bottom:19px;
+ color:#1765c1;text-decoration:none;font-size:12px;font-weight:700;
+}
 .message{display:none;padding:12px;border-radius:8px;font-size:12px;margin-bottom:17px;line-height:1.5}
 .message.error{display:block;background:#fff0f0;color:#b52c2c}
 .message.success{display:block;background:#e9f8f0;color:#147447}
@@ -64,6 +68,9 @@ button:disabled{opacity:.6;cursor:wait}
    <label>Password</label>
    <input type="password" id="password" placeholder="Enter your password" required>
   </div>
+
+  <a href="#" class="forgot" id="forgotPassword">Forgot password?</a>
+
   <button type="submit" id="loginBtn">Sign In to Admin Dashboard</button>
  </form>
 
@@ -80,11 +87,39 @@ const db=window.supabase.createClient(
 const form=document.getElementById("loginForm");
 const button=document.getElementById("loginBtn");
 const message=document.getElementById("message");
+const forgot=document.getElementById("forgotPassword");
 
 function showMessage(text,type){
  message.textContent=text;
  message.className="message "+type;
 }
+
+forgot.addEventListener("click",async function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+
+ if(!email){
+  showMessage("Please enter your administrator email address first.","error");
+  return;
+ }
+
+ forgot.textContent="Sending recovery email...";
+ forgot.style.pointerEvents="none";
+
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:"https://bulchanaschoolcyberlab.github.io/reset-password.html"
+ });
+
+ if(error){
+  showMessage("Could not send recovery email: "+error.message,"error");
+ }else{
+  showMessage("Password recovery email sent. Check your inbox and open the recovery link.","success");
+ }
+
+ forgot.textContent="Forgot password?";
+ forgot.style.pointerEvents="auto";
+});
 
 form.addEventListener("submit",async function(e){
  e.preventDefault();
