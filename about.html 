@@ -1,0 +1,965 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102747">
+<meta name="description" content="Discover Ethio American Language Center, our mission, vision and commitment to English language learning.">
+<title>About Us | Ethio American Language Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #102747;
+  --deep: #091a30;
+  --blue: #1765c1;
+  --light-blue: #eaf3ff;
+  --light: #f5f8fd;
+  --white: #fff;
+  --muted: #687990;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--navy);
+  background: white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 20px rgba(0,0,0,.06);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: Manrope;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo-name {
+  font-family: Manrope;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.logo-name small {
+  display: block;
+  color: var(--blue);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 21px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .25s;
+  border: none;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: white;
+}
+
+.btn-blue:hover {
+  background: #0f4e9b;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid #d6e0ee;
+  color: var(--navy);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 27px;
+  color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 390px;
+  background:
+    linear-gradient(90deg, rgba(6,22,44,.94), rgba(6,22,44,.65)),
+    url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+  display: flex;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 760px;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.eyebrow {
+  color: #8fc4ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: Manrope;
+  font-size: clamp(38px, 5vw, 55px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #70b4ff;
+}
+
+.hero p {
+  color: #d4dfed;
+  line-height: 1.9;
+  font-size: 16px;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  padding: 75px 0;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.intro-image {
+  height: 370px;
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.blue-line {
+  width: 55px;
+  height: 4px;
+  background: var(--blue);
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.intro h2,
+.section-title {
+  font-family: Manrope;
+  font-size: 34px;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* MISSION AND VISION */
+
+.mission {
+  padding: 70px 0;
+  background: var(--light);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.mission-card {
+  padding: 34px;
+  background: white;
+  border: 1px solid #e1eaf5;
+  border-radius: 14px;
+  transition: .25s;
+}
+
+.mission-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(16,39,71,.08);
+}
+
+.mission-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.mission-card h3 {
+  font-family: Manrope;
+  font-size: 22px;
+  margin-bottom: 13px;
+}
+
+.mission-card p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+/* VALUES */
+
+.values {
+  padding: 75px 0;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.value-card {
+  padding: 28px;
+  border: 1px solid #e5ebf3;
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.value-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
+}
+
+.value-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.value-card h3 {
+  font-family: Manrope;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* LEARNING APPROACH */
+
+.approach {
+  padding: 70px 0;
+  background: var(--light-blue);
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.approach-image {
+  height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.approach-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.approach h2 {
+  font-family: Manrope;
+  font-size: 32px;
+  margin-bottom: 17px;
+}
+
+.approach p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.approach-list {
+  display: grid;
+  gap: 14px;
+}
+
+.approach-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.check {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+}
+
+/* CTA */
+
+.cta {
+  padding: 70px 0;
+  text-align: center;
+  background: var(--navy);
+  color: white;
+}
+
+.cta h2 {
+  font-family: Manrope;
+  font-size: 33px;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: #c6d5e8;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--deep);
+  color: white;
+  padding: 45px 0 22px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+}
+
+footer p {
+  color: #aebed2;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+footer h4 {
+  margin-bottom: 17px;
+  color: #8fc4ff;
+}
+
+.footer-links {
+  display: grid;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #c6d5e8;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #8fc4ff;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #91a4bb;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    box-shadow: 0 12px 20px rgba(0,0,0,.08);
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-actions .btn-outline {
+    display: none;
+  }
+
+  .intro-grid,
+  .approach-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .value-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 550px) {
+  header {
+    height: 72px;
+  }
+
+  .nav-links {
+    top: 72px;
+  }
+
+  .logo-name {
+    font-size: 12px;
+  }
+
+  .logo-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .nav-actions .btn-blue {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 340px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .intro,
+  .values {
+    padding: 55px 0;
+  }
+
+  .intro h2,
+  .section-title,
+  .approach h2,
+  .cta h2 {
+    font-size: 27px;
+  }
+
+  .intro-image,
+  .approach-image {
+    height: 240px;
+  }
+
+  .mission-grid,
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">
+      <div class="logo-icon">E</div>
+      <div class="logo-name">
+        ETHIO AMERICAN
+        <small>LANGUAGE CENTER</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="register.html" class="btn btn-blue">Join Us</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow">Get to Know Us</div>
+
+      <h1>
+        About <span>Our Language Center</span>
+      </h1>
+
+      <p>
+        We believe that language creates opportunities.
+        Our goal is to help learners build English skills,
+        confidence and meaningful connections.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro">
+  <div class="container intro-grid">
+
+    <div class="intro-image">
+      <img
+        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85"
+        alt="Students learning together">
+    </div>
+
+    <div>
+      <div class="section-label">Who We Are</div>
+      <div class="blue-line"></div>
+
+      <h2>Welcome to Ethio American Language Center</h2>
+
+      <p>
+        Ethio American Language Center is a learning community
+        focused on helping people improve their English language
+        skills and communicate with greater confidence.
+      </p>
+
+      <p>
+        We believe that learning English should be practical,
+        engaging and accessible. Through lessons, exercises,
+        vocabulary and conversation practice, learners can
+        develop skills they can use in everyday life.
+      </p>
+
+      <p>
+        Whether you are beginning your English journey or
+        improving your existing skills, we want to support
+        your progress.
+      </p>
+
+      <a href="courses.html" class="btn btn-blue">
+        Explore Our Courses →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MISSION AND VISION -->
+<section class="mission">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">Our Purpose</div>
+      <h2 class="section-title">Mission & Vision</h2>
+      <p>
+        Everything we do is guided by our commitment
+        to meaningful language learning.
+      </p>
+    </div>
+
+    <div class="mission-grid">
+
+      <div class="mission-card">
+        <div class="mission-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>
+          To provide learners with practical English language
+          learning opportunities that develop communication,
+          understanding and confidence. We aim to make
+          language learning engaging and useful for everyday life.
+        </p>
+      </div>
+
+      <div class="mission-card">
+        <div class="mission-icon">🌍</div>
+        <h3>Our Vision</h3>
+        <p>
+          To become a trusted learning community where
+          people develop strong English communication skills,
+          discover opportunities and connect with the wider world.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">What We Believe In</div>
+      <h2 class="section-title">Our Core Values</h2>
+      <p>
+        The principles that guide our learning community
+        and shape the experience we want to create.
+      </p>
+    </div>
+
+    <div class="value-grid">
+
+      <div class="value-card">
+        <div class="value-icon">📖</div>
+        <h3>Quality Learning</h3>
+        <p>
+          We value clear explanations, useful lessons
+          and continuous improvement.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h3>Respect</h3>
+        <p>
+          We believe every learner deserves encouragement,
+          respect and a supportive environment.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">💡</div>
+        <h3>Growth</h3>
+        <p>
+          We encourage curiosity, practice and
+          lifelong learning.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🌟</div>
+        <h3>Confidence</h3>
+        <p>
+          We help learners become more comfortable
+          expressing their ideas in English.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🌐</div>
+        <h3>Opportunity</h3>
+        <p>
+          We see language as a way to connect people
+          and discover new possibilities.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🚀</div>
+        <h3>Progress</h3>
+        <p>
+          We celebrate learning, effort and steady
+          development at every level.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- LEARNING APPROACH -->
+<section class="approach">
+  <div class="container approach-grid">
+
+    <div>
+      <div class="section-label">Our Approach</div>
+
+      <h2>Learning That Builds Real Confidence</h2>
+
+      <p>
+        Learning a language takes practice. We focus on helping
+        students understand English and use it in real situations.
+      </p>
+
+      <div class="approach-list">
+
+        <div class="approach-item">
+          <span class="check">✓</span>
+          Clear and practical lessons
+        </div>
+
+        <div class="approach-item">
+          <span class="check">✓</span>
+          Vocabulary and grammar development
+        </div>
+
+        <div class="approach-item">
+          <span class="check">✓</span>
+          Speaking and conversation practice
+        </div>
+
+        <div class="approach-item">
+          <span class="check">✓</span>
+          Reading, listening and writing activities
+        </div>
+
+        <div class="approach-item">
+          <span class="check">✓</span>
+          Learning at different English levels
+        </div>
+
+      </div>
+    </div>
+
+    <div class="approach-image">
+      <img
+        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=85"
+        alt="English language learning">
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+
+    <div class="eyebrow">Become Part of Our Community</div>
+
+    <h2>Let's Start Your English Journey</h2>
+
+    <p>
+      Take the next step toward better communication
+      and greater confidence.
+    </p>
+
+    <a href="register.html" class="btn btn-blue">
+      Join Ethio American →
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <a href="index.html" class="logo">
+          <div class="logo-icon">E</div>
+          <div class="logo-name">
+            ETHIO AMERICAN
+            <small>LANGUAGE CENTER</small>
+          </div>
+        </a>
+
+        <p>
+          Connect · Learn · Speak.<br>
+          Empowering learners to communicate
+          confidently through English.
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="courses.html">Courses</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Get Started</h4>
+        <div class="footer-links">
+          <a href="register.html">Student Registration</a>
+          <a href="login.html">Student Login</a>
+          <a href="login.html">Staff Login</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> Ethio American Language Center.
+      All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+
+  menuToggle.textContent =
+    navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+    menuToggle.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
