@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -24,394 +23,77 @@
   --muted:#718096;
   --border:#e3eaf2;
 }
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
+* {margin:0;padding:0;box-sizing:border-box;}
 body {
   font-family:'DM Sans',sans-serif;
   color:var(--text);
   background:#f6f9fd;
   line-height:1.6;
 }
-
-a { text-decoration:none; }
-
-.container {
-  width:min(1120px,90%);
-  margin:auto;
+a {text-decoration:none;}
+.container {width:min(1120px,90%);margin:auto;}
+.topbar {background:var(--deep);color:#dbe8f7;padding:8px 0;font-size:12px;}
+.topbar-content {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;}
+header {background:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 18px rgba(9,26,48,.07);}
+.nav {min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.logo {display:flex;align-items:center;gap:12px;}
+.logo-mark {width:45px;height:45px;background:var(--blue);color:white;display:grid;place-items:center;border-radius:12px;font-size:25px;font-weight:800;}
+.logo-text strong {display:block;color:var(--navy);font-family:'Manrope';font-size:15px;}
+.logo-text span {color:var(--muted);font-size:11px;letter-spacing:1.5px;}
+.nav-links {display:flex;align-items:center;gap:25px;font-size:14px;font-weight:600;}
+.nav-links a {color:var(--navy);}
+.nav-links a:hover,.nav-links a.active {color:var(--blue);}
+.nav-links .login {border:1px solid var(--blue);color:var(--blue);padding:10px 18px;border-radius:7px;}
+.nav-links .register {background:var(--blue);color:white;padding:11px 18px;border-radius:7px;}
+.menu-btn {display:none;background:none;border:0;font-size:27px;color:var(--navy);cursor:pointer;}
+.hero {background:linear-gradient(120deg,#091a30,#174c87);padding:65px 0;text-align:center;color:white;}
+.eyebrow {color:#9cc9ff;font-size:12px;font-weight:700;letter-spacing:3px;margin-bottom:14px;}
+.hero h1 {color:white;font-family:'Manrope';font-size:clamp(32px,5vw,48px);margin-bottom:12px;}
+.hero p {color:#d4e4f8;max-width:600px;margin:auto;}
+.registration-section {padding:65px 0 85px;}
+.registration-card {max-width:650px;margin:auto;background:white;padding:38px;border-radius:16px;box-shadow:0 8px 35px rgba(16,39,71,.07);}
+.registration-card h2 {color:var(--navy);font-family:'Manrope';font-size:25px;margin-bottom:8px;}
+.card-description {color:var(--muted);font-size:14px;margin-bottom:27px;}
+.form-group {margin-bottom:20px;}
+.form-group label {display:block;color:var(--navy);font-size:13px;font-weight:700;margin-bottom:7px;}
+.form-group input,.form-group select {
+  width:100%;padding:14px;border:1px solid var(--border);border-radius:8px;
+  outline:none;font-family:inherit;font-size:14px;color:var(--text);
+  background:white;transition:.2s;
 }
-
-/* TOP BAR */
-.topbar {
-  background:var(--deep);
-  color:#dbe8f7;
-  padding:8px 0;
-  font-size:12px;
-}
-
-.topbar-content {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
-/* HEADER */
-header {
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:100;
-  box-shadow:0 3px 18px rgba(9,26,48,.07);
-}
-
-.nav {
-  min-height:78px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.logo {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo-mark {
-  width:45px;
-  height:45px;
-  background:var(--blue);
-  color:white;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  font-size:25px;
-  font-weight:800;
-}
-
-.logo-text strong {
-  display:block;
-  color:var(--navy);
-  font-family:'Manrope';
-  font-size:15px;
-}
-
-.logo-text span {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1.5px;
-}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:25px;
-  font-size:14px;
-  font-weight:600;
-}
-
-.nav-links a {
-  color:var(--navy);
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color:var(--blue);
-}
-
-.nav-links .login {
-  border:1px solid var(--blue);
-  color:var(--blue);
-  padding:10px 18px;
-  border-radius:7px;
-}
-
-.nav-links .register {
-  background:var(--blue);
-  color:white;
-  padding:11px 18px;
-  border-radius:7px;
-}
-
-.menu-btn {
-  display:none;
-  background:none;
-  border:0;
-  font-size:27px;
-  color:var(--navy);
-  cursor:pointer;
-}
-
-/* HERO */
-.hero {
-  background:linear-gradient(120deg,#091a30,#174c87);
-  padding:65px 0;
-  text-align:center;
-  color:white;
-}
-
-.eyebrow {
-  color:#9cc9ff;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  margin-bottom:14px;
-}
-
-.hero h1 {
-  color:white;
-  font-family:'Manrope';
-  font-size:clamp(32px,5vw,48px);
-  margin-bottom:12px;
-}
-
-.hero p {
-  color:#d4e4f8;
-  max-width:600px;
-  margin:auto;
-}
-
-/* REGISTRATION */
-.registration-section {
-  padding:65px 0 85px;
-}
-
-.registration-card {
-  max-width:650px;
-  margin:auto;
-  background:white;
-  padding:38px;
-  border-radius:16px;
-  box-shadow:0 8px 35px rgba(16,39,71,.07);
-}
-
-.registration-card h2 {
-  color:var(--navy);
-  font-family:'Manrope';
-  font-size:25px;
-  margin-bottom:8px;
-}
-
-.card-description {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:27px;
-}
-
-.form-group {
-  margin-bottom:20px;
-}
-
-.form-group label {
-  display:block;
-  color:var(--navy);
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.form-group input,
-.form-group select {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  outline:none;
-  font-family:inherit;
-  font-size:14px;
-  color:var(--text);
-  background:white;
-  transition:.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(23,101,193,.09);
-}
-
-.password-wrap {
-  position:relative;
-}
-
-.password-wrap input {
-  padding-right:65px;
-}
-
-.toggle-password {
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:none;
-  color:var(--blue);
-  cursor:pointer;
-  font-size:12px;
-  font-weight:700;
-}
-
-.submit-btn {
-  width:100%;
-  border:0;
-  background:var(--blue);
-  color:white;
-  padding:15px;
-  border-radius:8px;
-  font-family:inherit;
-  font-size:15px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.submit-btn:hover {
-  background:#1053a3;
-}
-
-.submit-btn:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.message {
-  display:none;
-  padding:14px;
-  border-radius:8px;
-  font-size:13px;
-  margin-bottom:18px;
-}
-
-.message.success {
-  display:block;
-  background:#e8f7ee;
-  color:#176b39;
-  border:1px solid #b8e5c8;
-}
-
-.message.error {
-  display:block;
-  background:#fff0f0;
-  color:#a52b2b;
-  border:1px solid #f2c5c5;
-}
-
-.login-note {
-  text-align:center;
-  margin-top:22px;
-  font-size:13px;
-  color:var(--muted);
-}
-
-.login-note a {
-  color:var(--blue);
-  font-weight:700;
-}
-
-.security-note {
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  background:var(--light);
-  padding:15px;
-  border-radius:9px;
-  margin-top:25px;
-  color:var(--navy);
-  font-size:13px;
-}
-
-.security-note span {
-  font-size:19px;
-}
-
-/* FOOTER */
-footer {
-  background:var(--deep);
-  color:#c7d8ed;
-  padding:45px 0 20px;
-}
-
-.footer-content {
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-
-.footer-content h3 {
-  color:white;
-  font-size:18px;
-  margin-bottom:8px;
-}
-
-.footer-content p {
-  color:#aebfd3;
-  font-size:13px;
-}
-
-.footer-content a {
-  color:#c7d8ed;
-  font-size:13px;
-}
-
-.footer-bottom {
-  border-top:1px solid rgba(255,255,255,.13);
-  padding-top:20px;
-  text-align:center;
-  color:#91a5bc;
-  font-size:12px;
-}
-
-/* MOBILE */
+.form-group input:focus,.form-group select:focus {border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,101,193,.09);}
+.password-wrap {position:relative;}
+.password-wrap input {padding-right:65px;}
+.toggle-password {position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:700;}
+.submit-btn {width:100%;border:0;background:var(--blue);color:white;padding:15px;border-radius:8px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;}
+.submit-btn:hover {background:#1053a3;}
+.submit-btn:disabled {opacity:.6;cursor:not-allowed;}
+.message {display:none;padding:14px;border-radius:8px;font-size:13px;margin-bottom:18px;}
+.message.success {display:block;background:#e8f7ee;color:#176b39;border:1px solid #b8e5c8;}
+.message.error {display:block;background:#fff0f0;color:#a52b2b;border:1px solid #f2c5c5;}
+.login-note {text-align:center;margin-top:22px;font-size:13px;color:var(--muted);}
+.login-note a {color:var(--blue);font-weight:700;}
+.security-note {display:flex;gap:12px;align-items:flex-start;background:var(--light);padding:15px;border-radius:9px;margin-top:25px;color:var(--navy);font-size:13px;}
+.security-note span {font-size:19px;}
+footer {background:var(--deep);color:#c7d8ed;padding:45px 0 20px;}
+.footer-content {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px;}
+.footer-content h3 {color:white;font-size:18px;margin-bottom:8px;}
+.footer-content p {color:#aebfd3;font-size:13px;}
+.footer-content a {color:#c7d8ed;font-size:13px;}
+.footer-bottom {border-top:1px solid rgba(255,255,255,.13);padding-top:20px;text-align:center;color:#91a5bc;font-size:12px;}
 @media(max-width:850px) {
-  .menu-btn { display:block; }
-
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:78px;
-    left:0;
-    width:100%;
-    background:white;
-    padding:25px 5%;
-    flex-direction:column;
-    align-items:stretch;
-    gap:18px;
-    box-shadow:0 12px 20px rgba(0,0,0,.08);
-  }
-
-  .nav-links.show { display:flex; }
-
-  .nav-links a { padding:8px 0; }
-
-  .nav-links .login,
-  .nav-links .register {
-    text-align:center;
-  }
+  .menu-btn {display:block;}
+  .nav-links {display:none;position:absolute;top:78px;left:0;width:100%;background:white;padding:25px 5%;flex-direction:column;align-items:stretch;gap:18px;box-shadow:0 12px 20px rgba(0,0,0,.08);}
+  .nav-links.show {display:flex;}
+  .nav-links a {padding:8px 0;}
+  .nav-links .login,.nav-links .register {text-align:center;}
 }
-
 @media(max-width:550px) {
-  .topbar-content {
-    justify-content:center;
-    text-align:center;
-  }
-
-  .registration-card {
-    padding:25px 20px;
-  }
-
-  .hero { padding:55px 0; }
-
-  .registration-section { padding:45px 0 65px; }
-
-  .logo-text strong { font-size:13px; }
+  .topbar-content {justify-content:center;text-align:center;}
+  .registration-card {padding:25px 20px;}
+  .hero {padding:55px 0;}
+  .registration-section {padding:45px 0 65px;}
+  .logo-text strong {font-size:13px;}
 }
 </style>
 </head>
@@ -427,7 +109,6 @@ footer {
 
 <header>
   <div class="container nav">
-
     <a href="index.html" class="logo">
       <div class="logo-mark">E</div>
       <div class="logo-text">
@@ -446,7 +127,6 @@ footer {
       <a href="login.html" class="login">Login</a>
       <a href="register.html" class="register active">Register Now</a>
     </nav>
-
   </div>
 </header>
 
@@ -460,52 +140,27 @@ footer {
 
 <section class="registration-section">
   <div class="container">
-
     <div class="registration-card">
-
       <h2>Create Your Account</h2>
-      <p class="card-description">
-        Complete the information below to submit your student registration.
-      </p>
+      <p class="card-description">Complete the information below to submit your student registration.</p>
 
       <div id="formMessage" class="message" role="alert"></div>
 
       <form id="registrationForm">
-
         <div class="form-group">
           <label for="fullName">Full Name</label>
-          <input
-            type="text"
-            id="fullName"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-            minlength="2"
-          >
+          <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required minlength="2">
         </div>
 
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email address"
-            autocomplete="email"
-            required
-          >
+          <input type="email" id="email" placeholder="Enter your email address" autocomplete="email" required>
         </div>
 
         <div class="form-group">
           <label for="password">Create Password</label>
           <div class="password-wrap">
-            <input
-              type="password"
-              id="password"
-              placeholder="At least 8 characters"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            >
+            <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
             <button type="button" class="toggle-password" id="togglePassword">SHOW</button>
           </div>
         </div>
@@ -522,49 +177,40 @@ footer {
           </select>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">
-          Submit Registration →
-        </button>
-
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Registration →</button>
       </form>
 
       <div class="security-note">
         <span>🔒</span>
         <div>
           <strong>Account approval required</strong>
-          <p>Your account will remain pending until an administrator reviews and approves your registration. You cannot access student services before approval.</p>
+          <p>Your registration will remain pending until an administrator reviews and approves it. Student services will only be available after approval.</p>
         </div>
       </div>
 
       <div class="login-note">
-        Already have an account?
-        <a href="login.html">Log In</a>
+        Already have an account? <a href="login.html">Log In</a>
       </div>
-
     </div>
   </div>
 </section>
 
 <footer>
   <div class="container">
-
     <div class="footer-content">
       <div>
         <h3>Ethio American Language Center</h3>
         <p>Connect · Learn · Speak</p>
       </div>
-
       <div>
         <a href="index.html">Home</a> &nbsp; | &nbsp;
         <a href="courses.html">Courses</a> &nbsp; | &nbsp;
         <a href="contact.html">Contact</a>
       </div>
     </div>
-
     <div class="footer-bottom">
       © <span id="year"></span> Ethio American Language Center. All Rights Reserved.
     </div>
-
   </div>
 </footer>
 
@@ -584,10 +230,7 @@ const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("show");
-  menuBtn.setAttribute(
-    "aria-expanded",
-    navLinks.classList.contains("show")
-  );
+  menuBtn.setAttribute("aria-expanded", navLinks.classList.contains("show"));
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
@@ -600,14 +243,8 @@ navLinks.querySelectorAll("a").forEach(link => {
 /* SHOW / HIDE PASSWORD */
 document.getElementById("togglePassword").addEventListener("click", function() {
   const password = document.getElementById("password");
-
-  if (password.type === "password") {
-    password.type = "text";
-    this.textContent = "HIDE";
-  } else {
-    password.type = "password";
-    this.textContent = "SHOW";
-  }
+  password.type = password.type === "password" ? "text" : "password";
+  this.textContent = password.type === "password" ? "SHOW" : "HIDE";
 });
 
 /* MESSAGE DISPLAY */
@@ -615,7 +252,7 @@ function showMessage(message, type) {
   const box = document.getElementById("formMessage");
   box.textContent = message;
   box.className = "message " + type;
-  box.scrollIntoView({ behavior:"smooth", block:"center" });
+  box.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
 /* STUDENT REGISTRATION */
@@ -640,12 +277,12 @@ document.getElementById("registrationForm").addEventListener("submit", async fun
   }
 
   submitBtn.disabled = true;
-  submitBtn.textContent = "Creating Your Account...";
+  submitBtn.textContent = "Submitting Registration...";
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
+    const {data, error} = await supabaseClient.auth.signUp({
+      email,
+      password,
       options: {
         data: {
           full_name: fullName,
@@ -659,45 +296,41 @@ document.getElementById("registrationForm").addEventListener("submit", async fun
     if (error) throw error;
 
     if (!data.user) {
-      throw new Error("Account creation could not be confirmed. Please try again.");
+      throw new Error("Registration could not be completed. Please try again.");
     }
 
-    /*
-      If Supabase gives the new user an active session,
-      save their profile as pending.
+    if (!data.session) {
+      throw new Error(
+        "No login session was created. Please check that email confirmation is disabled in Supabase Authentication settings."
+      );
+    }
 
-      If email confirmation is enabled, the profile should
-      be created by a secure database trigger using the
-      signup metadata above.
-    */
-    if (data.session) {
-      const { error: profileError } = await supabaseClient
-        .from("profiles")
-        .upsert({
-          id: data.user.id,
-          full_name: fullName,
-          email: email,
-          english_level: englishLevel,
-          role: "student",
-          status: "pending"
-        }, {
-          onConflict: "id"
-        });
+    /* SAVE STUDENT PROFILE */
+    const {error: profileError} = await supabaseClient
+      .from("profiles")
+      .upsert({
+        id: data.user.id,
+        full_name: fullName,
+        email: email,
+        english_level: englishLevel,
+        role: "student",
+        status: "pending"
+      }, {
+        onConflict: "id"
+      });
 
-      if (profileError) {
-        throw new Error(
-          "Your authentication account was created, but your student profile could not be saved. Please contact the administrator. " +
-          profileError.message
-        );
-      }
+    if (profileError) {
+      throw new Error(
+        "Your account was created, but your student profile could not be saved. Please contact the administrator. Details: " +
+        profileError.message
+      );
     }
 
     this.reset();
+    document.getElementById("togglePassword").textContent = "SHOW";
 
     showMessage(
-      data.session
-        ? "Registration submitted successfully! Your account is now pending admin approval. You cannot access student services until approved."
-        : "Your registration account has been created. Please check your email if confirmation is required. Your profile must remain pending until an administrator approves it.",
+      "Registration submitted successfully! Your account is pending administrator approval. You can log in after your registration has been approved.",
       "success"
     );
 
