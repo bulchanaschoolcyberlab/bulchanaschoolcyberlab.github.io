@@ -230,6 +230,47 @@ main {
   font-size:12px;
 }
 
+/* TELEGRAM COMMUNITY */
+.telegram-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
+.telegram-card {
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#f7faff;
+}
+
+.telegram-card h3 {
+  color:var(--navy);
+  font-family:'Manrope';
+  font-size:16px;
+  margin-bottom:7px;
+}
+
+.telegram-card p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.telegram-button {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.telegram-button:hover {
+  background:#1053a3;
+}
+
 /* COURSES */
 .course-grid {
   display:grid;
@@ -476,7 +517,8 @@ footer {
 
   .course-grid,
   .profile-grid,
-  .attendance-grid {
+  .attendance-grid,
+  .telegram-grid {
     grid-template-columns:1fr;
   }
 
@@ -512,7 +554,6 @@ footer {
 
 <header>
   <div class="container nav">
-
     <a href="../index.html" class="logo">
       <div class="logo-mark">E</div>
       <div class="logo-text">
@@ -525,7 +566,6 @@ footer {
       <span class="student-name" id="headerStudentName">Student</span>
       <button class="logout-btn" id="logoutBtn">Log Out ↗</button>
     </div>
-
   </div>
 </header>
 
@@ -545,7 +585,6 @@ footer {
     <h2 class="section-title">My Profile</h2>
 
     <section class="profile-grid">
-
       <div class="profile-card">
         <span>Full Name</span>
         <strong id="profileName">Loading...</strong>
@@ -560,7 +599,20 @@ footer {
         <span>English Level</span>
         <strong id="profileLevel">Loading...</strong>
       </div>
+    </section>
 
+    <!-- TELEGRAM COMMUNITY -->
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Join Our Telegram Community</h2>
+          <p>Connect with your teachers and other English learners.</p>
+        </div>
+      </div>
+
+      <div id="telegramLinks" class="telegram-grid">
+        <div class="empty">Loading Telegram links...</div>
+      </div>
     </section>
 
     <!-- COURSES -->
@@ -643,10 +695,13 @@ function safeText(value, fallback = "Not available") {
 function makeEmpty(message, title = "Nothing to display yet") {
   const div = document.createElement("div");
   div.className = "empty";
+
   const strong = document.createElement("strong");
   strong.textContent = title;
+
   const paragraph = document.createElement("p");
   paragraph.textContent = message;
+
   div.append(strong, paragraph);
   return div;
 }
@@ -702,6 +757,7 @@ async function initializeDashboard() {
 
     document.getElementById("headerStudentName").textContent = name;
     document.getElementById("profileName").textContent = name;
+
     document.getElementById("profileEmail").textContent =
       safeText(profile.email || user.email);
 
@@ -710,7 +766,8 @@ async function initializeDashboard() {
 
     await Promise.all([
       loadCourses(),
-      loadAttendance(user.id)
+      loadAttendance(user.id),
+      loadTelegramLinks()
     ]);
 
     hideLoading();
@@ -718,8 +775,78 @@ async function initializeDashboard() {
   } catch (error) {
     console.error(error);
     hideLoading();
+
     showAccessError(
       "We could not verify your account. Please log out and try again. If the problem continues, contact the administrator."
+    );
+  }
+}
+
+/* LOAD TELEGRAM COMMUNITY LINKS */
+async function loadTelegramLinks() {
+  const container = document.getElementById("telegramLinks");
+
+  const defaultChannel = "https://t.me/+hk2UuKvrFQU5MjFk";
+  const defaultGroup = "https://t.me/+9lIvhp8BLIk0NzM0";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("portal_settings")
+      .select("telegram_channel_url, telegram_group_url")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    const channel = data?.telegram_channel_url || defaultChannel;
+    const group = data?.telegram_group_url || defaultGroup;
+
+    container.replaceChildren();
+
+    const links = [
+      {
+        title: "Official Telegram Channel",
+        description: "Receive official announcements, English lessons, learning materials and updates.",
+        url: channel,
+        button: "Join Official Channel →"
+      },
+      {
+        title: "English Practice Group",
+        description: "Practise speaking English, participate in free talks and communicate with other learners.",
+        url: group,
+        button: "Join Practice Group →"
+      }
+    ];
+
+    links.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "telegram-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+
+      const description = document.createElement("p");
+      description.textContent = item.description;
+
+      const link = document.createElement("a");
+      link.className = "telegram-button";
+      link.textContent = item.button;
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      card.append(heading, description, link);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Telegram links loading error:", error);
+
+    container.replaceChildren(
+      makeEmpty(
+        "Telegram links could not be loaded. Please contact the administrator.",
+        "Telegram unavailable"
+      )
     );
   }
 }
@@ -760,9 +887,11 @@ async function loadCourses() {
         img.src = course.thumbnail_url;
         img.alt = safeText(course.title, "Course image");
         img.loading = "lazy";
+
         img.onerror = () => {
           image.textContent = "📘";
         };
+
         image.appendChild(img);
       } else {
         image.textContent = "📘";
@@ -787,6 +916,7 @@ async function loadCourses() {
       const button = document.createElement("button");
       button.className = "open-course";
       button.textContent = "View Lessons →";
+
       button.addEventListener("click", () => {
         loadLessons(course.id, course.title);
       });
@@ -798,6 +928,7 @@ async function loadCourses() {
 
   } catch (error) {
     console.error("Course loading error:", error);
+
     grid.appendChild(
       makeEmpty(
         "Courses could not be loaded. Please try again later.",
@@ -813,6 +944,7 @@ async function loadLessons(courseId, courseTitle) {
   const list = document.getElementById("lessonList");
 
   panel.style.display = "block";
+
   document.getElementById("lessonsTitle").textContent =
     safeText(courseTitle) + " — Lessons";
 
@@ -820,7 +952,10 @@ async function loadLessons(courseId, courseTitle) {
     makeEmpty("Loading course lessons...", "Please wait")
   );
 
-  panel.scrollIntoView({ behavior:"smooth", block:"start" });
+  panel.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 
   try {
     const { data: lessons, error } = await supabaseClient
@@ -869,9 +1004,11 @@ async function loadLessons(courseId, courseTitle) {
         const readButton = document.createElement("button");
         readButton.className = "lesson-link";
         readButton.textContent = "Read Lesson";
+
         readButton.addEventListener("click", () => {
           showLessonContent(lesson);
         });
+
         actions.appendChild(readButton);
       }
 
@@ -879,9 +1016,11 @@ async function loadLessons(courseId, courseTitle) {
         const videoButton = document.createElement("button");
         videoButton.className = "lesson-link";
         videoButton.textContent = "Watch Video";
+
         videoButton.addEventListener("click", () => {
           window.open(lesson.video_url, "_blank", "noopener");
         });
+
         actions.appendChild(videoButton);
       }
 
@@ -889,9 +1028,11 @@ async function loadLessons(courseId, courseTitle) {
         const fileButton = document.createElement("button");
         fileButton.className = "lesson-link";
         fileButton.textContent = "Open Material";
+
         fileButton.addEventListener("click", () => {
           window.open(lesson.file_url, "_blank", "noopener");
         });
+
         actions.appendChild(fileButton);
       }
 
@@ -908,6 +1049,7 @@ async function loadLessons(courseId, courseTitle) {
 
   } catch (error) {
     console.error("Lesson loading error:", error);
+
     list.replaceChildren(
       makeEmpty(
         "We could not load these lessons. Please try again.",
@@ -922,6 +1064,7 @@ function showLessonContent(lesson) {
   const content = String(lesson.lesson_content || "");
 
   const modal = document.createElement("div");
+
   modal.style.cssText = `
     position:fixed;
     inset:0;
@@ -933,6 +1076,7 @@ function showLessonContent(lesson) {
   `;
 
   const box = document.createElement("div");
+
   box.style.cssText = `
     width:min(750px,100%);
     max-height:85vh;
@@ -944,16 +1088,19 @@ function showLessonContent(lesson) {
 
   const heading = document.createElement("h2");
   heading.textContent = safeText(lesson.title);
+
   heading.style.cssText =
     "color:#102747;font-family:Manrope;margin-bottom:18px;";
 
   const body = document.createElement("div");
   body.textContent = content;
+
   body.style.cssText =
     "white-space:pre-wrap;overflow-wrap:anywhere;color:#26364a;font-size:14px;";
 
   const close = document.createElement("button");
   close.textContent = "Close";
+
   close.style.cssText = `
     margin-top:22px;
     background:#1765c1;
@@ -1033,6 +1180,7 @@ async function loadAttendance(studentId) {
 
   } catch (error) {
     console.error("Attendance loading error:", error);
+
     grid.appendChild(
       makeEmpty(
         "Attendance could not be loaded. Please try again later.",
@@ -1045,6 +1193,7 @@ async function loadAttendance(studentId) {
 /* LOGOUT */
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const button = document.getElementById("logoutBtn");
+
   button.disabled = true;
   button.textContent = "Logging out...";
 
@@ -1052,8 +1201,10 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 
   if (error) {
     console.error(error);
+
     button.disabled = false;
     button.textContent = "Log Out ↗";
+
     alert("Unable to log out. Please try again.");
     return;
   }
