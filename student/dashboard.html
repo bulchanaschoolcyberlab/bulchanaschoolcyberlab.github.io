@@ -37,7 +37,9 @@ body {
   line-height:1.6;
 }
 
-button { font-family:inherit; }
+button {
+  font-family:inherit;
+}
 
 a {
   text-decoration:none;
@@ -121,10 +123,14 @@ header {
   cursor:pointer;
 }
 
-.logout-btn:hover { background:#fff1f1; }
+.logout-btn:hover {
+  background:#fff1f1;
+}
 
 /* MAIN */
-main { padding:35px 0 65px; }
+main {
+  padding:35px 0 65px;
+}
 
 /* WELCOME */
 .welcome {
@@ -224,81 +230,6 @@ main { padding:35px 0 65px; }
   font-size:12px;
 }
 
-/* TELEGRAM */
-.telegram-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-}
-
-.telegram-card {
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:20px;
-  background:#f9fbff;
-}
-
-.telegram-card h3 {
-  color:var(--navy);
-  font-family:'Manrope';
-  font-size:16px;
-  margin-bottom:7px;
-}
-
-.telegram-card p {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:15px;
-}
-
-.telegram-btn {
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  padding:10px 17px;
-  border-radius:7px;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
-}
-
-.telegram-btn:hover { background:#1053a3; }
-
-/* ANNOUNCEMENTS */
-.announcement-list {
-  display:grid;
-  gap:13px;
-}
-
-.announcement-item {
-  border:1px solid var(--border);
-  border-left:4px solid var(--blue);
-  border-radius:9px;
-  padding:17px;
-  background:#fbfdff;
-}
-
-.announcement-item h3 {
-  font-family:'Manrope';
-  color:var(--navy);
-  font-size:16px;
-  margin-bottom:5px;
-  overflow-wrap:anywhere;
-}
-
-.announcement-date {
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:10px;
-}
-
-.announcement-message {
-  color:var(--text);
-  font-size:13px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
 /* COURSES */
 .course-grid {
   display:grid;
@@ -335,7 +266,9 @@ main { padding:35px 0 65px; }
   object-fit:cover;
 }
 
-.course-content { padding:18px; }
+.course-content {
+  padding:18px;
+}
 
 .course-content h3 {
   font-family:'Manrope';
@@ -374,7 +307,9 @@ main { padding:35px 0 65px; }
   cursor:pointer;
 }
 
-.open-course:hover { background:#1053a3; }
+.open-course:hover {
+  background:#1053a3;
+}
 
 /* LESSONS */
 .lesson-list {
@@ -420,7 +355,9 @@ main { padding:35px 0 65px; }
   cursor:pointer;
 }
 
-.lesson-link:hover { background:#d6e8ff; }
+.lesson-link:hover {
+  background:#d6e8ff;
+}
 
 /* ATTENDANCE */
 .attendance-grid {
@@ -511,32 +448,54 @@ footer {
 
 /* MOBILE */
 @media(max-width:800px) {
-  .course-grid { grid-template-columns:repeat(2,1fr); }
-  .profile-grid { grid-template-columns:repeat(2,1fr); }
-  .attendance-grid { grid-template-columns:repeat(2,1fr); }
+  .course-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .profile-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .attendance-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
 }
 
 @media(max-width:550px) {
-  .nav { min-height:68px; }
-  .student-name { display:none; }
-  .welcome { padding:25px 20px; }
+  .nav {
+    min-height:68px;
+  }
+
+  .student-name {
+    display:none;
+  }
+
+  .welcome {
+    padding:25px 20px;
+  }
 
   .course-grid,
   .profile-grid,
-  .attendance-grid,
-  .telegram-grid {
+  .attendance-grid {
     grid-template-columns:1fr;
   }
 
-  .panel { padding:18px; }
+  .panel {
+    padding:18px;
+  }
 
   .lesson-item {
     align-items:flex-start;
     flex-direction:column;
   }
 
-  .header-right { gap:8px; }
-  .logout-btn { padding:8px 10px; }
+  .header-right {
+    gap:8px;
+  }
+
+  .logout-btn {
+    padding:8px 10px;
+  }
 }
 </style>
 </head>
@@ -553,6 +512,7 @@ footer {
 
 <header>
   <div class="container nav">
+
     <a href="../index.html" class="logo">
       <div class="logo-mark">E</div>
       <div class="logo-text">
@@ -565,6 +525,7 @@ footer {
       <span class="student-name" id="headerStudentName">Student</span>
       <button class="logout-btn" id="logoutBtn">Log Out ↗</button>
     </div>
+
   </div>
 </header>
 
@@ -584,6 +545,7 @@ footer {
     <h2 class="section-title">My Profile</h2>
 
     <section class="profile-grid">
+
       <div class="profile-card">
         <span>Full Name</span>
         <strong id="profileName">Loading...</strong>
@@ -598,34 +560,7 @@ footer {
         <span>English Level</span>
         <strong id="profileLevel">Loading...</strong>
       </div>
-    </section>
 
-    <!-- TELEGRAM LINKS -->
-    <section class="panel" id="telegramPanel">
-      <div class="panel-heading">
-        <div>
-          <h2>Join Our Learning Community</h2>
-          <p>Connect with us and practise English together.</p>
-        </div>
-      </div>
-
-      <div id="telegramGrid" class="telegram-grid">
-        <div class="empty">Loading Telegram links...</div>
-      </div>
-    </section>
-
-    <!-- ANNOUNCEMENTS -->
-    <section class="panel">
-      <div class="panel-heading">
-        <div>
-          <h2>Latest Announcements</h2>
-          <p>Important news and updates from the administration.</p>
-        </div>
-      </div>
-
-      <div id="announcementList" class="announcement-list">
-        <div class="empty">Loading announcements...</div>
-      </div>
     </section>
 
     <!-- COURSES -->
@@ -708,190 +643,12 @@ function safeText(value, fallback = "Not available") {
 function makeEmpty(message, title = "Nothing to display yet") {
   const div = document.createElement("div");
   div.className = "empty";
-
   const strong = document.createElement("strong");
   strong.textContent = title;
-
   const paragraph = document.createElement("p");
   paragraph.textContent = message;
-
   div.append(strong, paragraph);
   return div;
-}
-
-/* ACCEPT ONLY VALID TELEGRAM LINKS */
-function validTelegramUrl(value) {
-  if (!value) return null;
-
-  try {
-    const url = new URL(value);
-
-    if (
-      url.protocol !== "https:" ||
-      !["t.me", "www.t.me"].includes(url.hostname)
-    ) {
-      return null;
-    }
-
-    return url.href;
-  } catch {
-    return null;
-  }
-}
-
-/* LOAD ADMIN-MANAGED TELEGRAM LINKS */
-async function loadPortalSettings() {
-  const grid = document.getElementById("telegramGrid");
-  grid.replaceChildren();
-
-  try {
-    const { data, error } = await supabaseClient
-      .from("portal_settings")
-      .select("telegram_channel_url, telegram_group_url")
-      .eq("id", 1)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    const channelUrl = validTelegramUrl(data?.telegram_channel_url);
-    const groupUrl = validTelegramUrl(data?.telegram_group_url);
-
-    if (!channelUrl && !groupUrl) {
-      grid.appendChild(
-        makeEmpty(
-          "Telegram links will appear here when the administrator adds them.",
-          "Telegram links are not available yet"
-        )
-      );
-      return;
-    }
-
-    if (channelUrl) {
-      const card = document.createElement("article");
-      card.className = "telegram-card";
-
-      const title = document.createElement("h3");
-      title.textContent = "📢 Official Telegram Channel";
-
-      const description = document.createElement("p");
-      description.textContent =
-        "Get official announcements, English lessons, learning materials and updates.";
-
-      const link = document.createElement("a");
-      link.className = "telegram-btn";
-      link.href = channelUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Join Official Channel →";
-
-      card.append(title, description, link);
-      grid.appendChild(card);
-    }
-
-    if (groupUrl) {
-      const card = document.createElement("article");
-      card.className = "telegram-card";
-
-      const title = document.createElement("h3");
-      title.textContent = "🗣️ English Practice Group";
-
-      const description = document.createElement("p");
-      description.textContent =
-        "Practise speaking, join free-talk discussions and improve your communication skills.";
-
-      const link = document.createElement("a");
-      link.className = "telegram-btn";
-      link.href = groupUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Join Practice Group →";
-
-      card.append(title, description, link);
-      grid.appendChild(card);
-    }
-
-  } catch (error) {
-    console.error("Portal settings loading error:", error);
-
-    grid.appendChild(
-      makeEmpty(
-        "Telegram links could not be loaded. Please try again later.",
-        "Unable to load Telegram links"
-      )
-    );
-  }
-}
-
-/* LOAD PUBLISHED ANNOUNCEMENTS */
-async function loadAnnouncements() {
-  const list = document.getElementById("announcementList");
-  list.replaceChildren();
-
-  try {
-    const { data: announcements, error } = await supabaseClient
-      .from("announcements")
-      .select("id, title, message, created_at")
-      .eq("is_published", true)
-      .order("created_at", { ascending:false });
-
-    if (error) throw error;
-
-    if (!announcements || announcements.length === 0) {
-      list.appendChild(
-        makeEmpty(
-          "New announcements from the administration will appear here.",
-          "No announcements yet"
-        )
-      );
-      return;
-    }
-
-    announcements.forEach(announcement => {
-      const item = document.createElement("article");
-      item.className = "announcement-item";
-
-      const title = document.createElement("h3");
-      title.textContent = safeText(
-        announcement.title,
-        "Announcement"
-      );
-
-      const date = document.createElement("div");
-      date.className = "announcement-date";
-
-      if (announcement.created_at) {
-        const parsedDate = new Date(announcement.created_at);
-
-        date.textContent = Number.isNaN(parsedDate.getTime())
-          ? ""
-          : parsedDate.toLocaleDateString(undefined, {
-              year:"numeric",
-              month:"long",
-              day:"numeric"
-            });
-      }
-
-      const message = document.createElement("p");
-      message.className = "announcement-message";
-      message.textContent = safeText(
-        announcement.message,
-        "No announcement details available."
-      );
-
-      item.append(title, date, message);
-      list.appendChild(item);
-    });
-
-  } catch (error) {
-    console.error("Announcements loading error:", error);
-
-    list.appendChild(
-      makeEmpty(
-        "Announcements could not be loaded. Please try again later.",
-        "Unable to load announcements"
-      )
-    );
-  }
 }
 
 /* AUTHENTICATION AND PROFILE CHECK */
@@ -952,8 +709,6 @@ async function initializeDashboard() {
       safeText(profile.english_level);
 
     await Promise.all([
-      loadPortalSettings(),
-      loadAnnouncements(),
       loadCourses(),
       loadAttendance(user.id)
     ]);
@@ -963,7 +718,6 @@ async function initializeDashboard() {
   } catch (error) {
     console.error(error);
     hideLoading();
-
     showAccessError(
       "We could not verify your account. Please log out and try again. If the problem continues, contact the administrator."
     );
@@ -1006,11 +760,9 @@ async function loadCourses() {
         img.src = course.thumbnail_url;
         img.alt = safeText(course.title, "Course image");
         img.loading = "lazy";
-
         img.onerror = () => {
           image.textContent = "📘";
         };
-
         image.appendChild(img);
       } else {
         image.textContent = "📘";
@@ -1021,10 +773,7 @@ async function loadCourses() {
 
       const category = document.createElement("span");
       category.className = "course-category";
-      category.textContent = safeText(
-        course.category,
-        "ENGLISH COURSE"
-      );
+      category.textContent = safeText(course.category, "ENGLISH COURSE");
 
       const title = document.createElement("h3");
       title.textContent = safeText(course.title);
@@ -1038,7 +787,6 @@ async function loadCourses() {
       const button = document.createElement("button");
       button.className = "open-course";
       button.textContent = "View Lessons →";
-
       button.addEventListener("click", () => {
         loadLessons(course.id, course.title);
       });
@@ -1050,7 +798,6 @@ async function loadCourses() {
 
   } catch (error) {
     console.error("Course loading error:", error);
-
     grid.appendChild(
       makeEmpty(
         "Courses could not be loaded. Please try again later.",
@@ -1066,7 +813,6 @@ async function loadLessons(courseId, courseTitle) {
   const list = document.getElementById("lessonList");
 
   panel.style.display = "block";
-
   document.getElementById("lessonsTitle").textContent =
     safeText(courseTitle) + " — Lessons";
 
@@ -1074,10 +820,7 @@ async function loadLessons(courseId, courseTitle) {
     makeEmpty("Loading course lessons...", "Please wait")
   );
 
-  panel.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  panel.scrollIntoView({ behavior:"smooth", block:"start" });
 
   try {
     const { data: lessons, error } = await supabaseClient
@@ -1126,11 +869,9 @@ async function loadLessons(courseId, courseTitle) {
         const readButton = document.createElement("button");
         readButton.className = "lesson-link";
         readButton.textContent = "Read Lesson";
-
         readButton.addEventListener("click", () => {
           showLessonContent(lesson);
         });
-
         actions.appendChild(readButton);
       }
 
@@ -1138,11 +879,9 @@ async function loadLessons(courseId, courseTitle) {
         const videoButton = document.createElement("button");
         videoButton.className = "lesson-link";
         videoButton.textContent = "Watch Video";
-
         videoButton.addEventListener("click", () => {
           window.open(lesson.video_url, "_blank", "noopener");
         });
-
         actions.appendChild(videoButton);
       }
 
@@ -1150,11 +889,9 @@ async function loadLessons(courseId, courseTitle) {
         const fileButton = document.createElement("button");
         fileButton.className = "lesson-link";
         fileButton.textContent = "Open Material";
-
         fileButton.addEventListener("click", () => {
           window.open(lesson.file_url, "_blank", "noopener");
         });
-
         actions.appendChild(fileButton);
       }
 
@@ -1171,7 +908,6 @@ async function loadLessons(courseId, courseTitle) {
 
   } catch (error) {
     console.error("Lesson loading error:", error);
-
     list.replaceChildren(
       makeEmpty(
         "We could not load these lessons. Please try again.",
@@ -1186,7 +922,6 @@ function showLessonContent(lesson) {
   const content = String(lesson.lesson_content || "");
 
   const modal = document.createElement("div");
-
   modal.style.cssText = `
     position:fixed;
     inset:0;
@@ -1198,7 +933,6 @@ function showLessonContent(lesson) {
   `;
 
   const box = document.createElement("div");
-
   box.style.cssText = `
     width:min(750px,100%);
     max-height:85vh;
@@ -1210,19 +944,16 @@ function showLessonContent(lesson) {
 
   const heading = document.createElement("h2");
   heading.textContent = safeText(lesson.title);
-
   heading.style.cssText =
     "color:#102747;font-family:Manrope;margin-bottom:18px;";
 
   const body = document.createElement("div");
   body.textContent = content;
-
   body.style.cssText =
     "white-space:pre-wrap;overflow-wrap:anywhere;color:#26364a;font-size:14px;";
 
   const close = document.createElement("button");
   close.textContent = "Close";
-
   close.style.cssText = `
     margin-top:22px;
     background:#1765c1;
@@ -1302,7 +1033,6 @@ async function loadAttendance(studentId) {
 
   } catch (error) {
     console.error("Attendance loading error:", error);
-
     grid.appendChild(
       makeEmpty(
         "Attendance could not be loaded. Please try again later.",
@@ -1315,7 +1045,6 @@ async function loadAttendance(studentId) {
 /* LOGOUT */
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const button = document.getElementById("logoutBtn");
-
   button.disabled = true;
   button.textContent = "Logging out...";
 
@@ -1323,10 +1052,8 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 
   if (error) {
     console.error(error);
-
     button.disabled = false;
     button.textContent = "Log Out ↗";
-
     alert("Unable to log out. Please try again.");
     return;
   }
