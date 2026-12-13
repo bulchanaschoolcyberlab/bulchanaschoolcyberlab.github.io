@@ -56,8 +56,6 @@ header{background:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 18px 
 .login-note a{color:var(--blue);font-weight:700}
 .security-note{display:flex;gap:12px;align-items:flex-start;background:var(--light);padding:15px;border-radius:9px;margin-top:25px;color:var(--navy);font-size:13px}
 .security-note span{font-size:19px}
-
-/* PAYMENT INFORMATION */
 .payment-card{max-width:650px;margin:25px auto 0;background:white;padding:30px;border-radius:15px;box-shadow:0 8px 35px rgba(16,39,71,.06)}
 .payment-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .payment-icon{width:45px;height:45px;display:grid;place-items:center;background:var(--light);border-radius:11px;font-size:22px}
@@ -130,6 +128,10 @@ footer{background:var(--deep);color:#c7d8ed;padding:45px 0 20px}
 <div class="form-group">
 <label for="fullName">Full Name</label>
 <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required minlength="2">
+</div>
+<div class="form-group">
+<label for="phoneNumber">Phone Number</label>
+<input type="tel" id="phoneNumber" placeholder="Enter your phone number" autocomplete="tel" required>
 </div>
 <div class="form-group">
 <label for="email">Email Address</label>
@@ -229,32 +231,53 @@ document.getElementById("registrationForm").addEventListener("submit",async func
 event.preventDefault();
 const submitBtn=document.getElementById("submitBtn");
 const fullName=document.getElementById("fullName").value.trim();
+const phoneNumber=document.getElementById("phoneNumber").value.trim();
 const email=document.getElementById("email").value.trim().toLowerCase();
 const password=document.getElementById("password").value;
 const englishLevel=document.getElementById("englishLevel").value;
-if(!fullName||!email||!password||!englishLevel){
+
+if(!fullName||!phoneNumber||!email||!password||!englishLevel){
 showMessage("Please complete all registration fields.","error");return;
 }
 if(password.length<8){
 showMessage("Your password must contain at least 8 characters.","error");return;
 }
+
 submitBtn.disabled=true;
 submitBtn.textContent="Submitting Registration...";
+
 try{
 const {data,error}=await supabaseClient.auth.signUp({
 email,password,
-options:{data:{full_name:fullName,english_level:englishLevel,role:"student",status:"pending"}}
+options:{data:{
+full_name:fullName,
+phone_number:phoneNumber,
+english_level:englishLevel,
+role:"student",
+status:"pending"
+}}
 });
+
 if(error)throw error;
 if(!data.user)throw new Error("Registration could not be completed. Please try again.");
 if(!data.session)throw new Error("No login session was created. Please check that email confirmation is disabled in Supabase Authentication settings.");
+
 const {error:profileError}=await supabaseClient.from("profiles").upsert({
-id:data.user.id,full_name:fullName,email:email,english_level:englishLevel,role:"student",status:"pending"
+id:data.user.id,
+full_name:fullName,
+phone_number:phoneNumber,
+email:email,
+english_level:englishLevel,
+role:"student",
+status:"pending"
 },{onConflict:"id"});
+
 if(profileError)throw new Error("Your account was created, but your student profile could not be saved. Please contact the administrator. Details: "+profileError.message);
+
 this.reset();
 document.getElementById("togglePassword").textContent="SHOW";
 showMessage("Registration submitted successfully! Your account is pending administrator approval. You can log in after your registration has been approved.","success");
+
 }catch(error){
 showMessage(error.message||"Registration failed. Please try again.","error");
 }finally{
