@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,6 +55,7 @@ textarea{min-height:90px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
 .btn{border:0;border-radius:8px;padding:10px 15px;background:#1765c1;color:white;font-size:12px;font-weight:700}
 .btn:hover{background:#1055a7}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.secondary{background:#edf3fa;color:#31516f}
 .btn.danger{background:#fff0f0;color:#b52c2c}
 .btn.success{background:#e8f7ef;color:#147447}
@@ -357,21 +359,32 @@ async function loadStudents(){
  const {data,error}=await db.from("profiles")
   .select("id,full_name,email,role,status,english_level")
   .eq("role","student").order("full_name");
- if(error){notify("Could not load students: "+error.message,"error");return;}
+
+ if(error){
+  notify("Could not load students: "+error.message,"error");
+  return;
+ }
+
  students=data||[];
- renderStudents();fillStudentOptions();updateStats();
+ renderStudents();
+ fillStudentOptions();
+ updateStats();
 }
 
 function renderStudents(){
  const search=$("studentSearch").value.toLowerCase();
+
  const filtered=students.filter(s=>
   (s.full_name||"").toLowerCase().includes(search)||
   (s.email||"").toLowerCase().includes(search));
+
  $("studentsTable").innerHTML=filtered.length?filtered.map(s=>{
   const status=(s.status||"pending").toLowerCase();
   const badge=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
+
   return `<tr>
-   <td>${esc(s.full_name)}</td><td>${esc(s.email)}</td>
+   <td>${esc(s.full_name)}</td>
+   <td>${esc(s.email)}</td>
    <td>${esc(s.english_level||"Not set")}</td>
    <td><span class="badge ${badge}">${esc(s.status||"Pending")}</span></td>
    <td><div class="actions">
@@ -381,13 +394,49 @@ function renderStudents(){
  }).join(""):'<tr><td colspan="5" class="empty">No students found.</td></tr>';
 }
 
+/* VERIFIED STUDENT APPROVAL */
+
 async function changeStudentStatus(id,status){
  if(!confirm("Change this student's status to "+status+"?"))return;
- const {error}=await db.from("profiles").update({status}).eq("id",id).eq("role","student");
- if(error){notify("Student update failed: "+error.message,"error");return;}
- notify("Student status updated.");
- await loadStudents();
+
+ const buttons=[...document.querySelectorAll("#studentsTable button")];
+ buttons.forEach(button=>button.disabled=true);
+
+ try{
+  const {data,error}=await db
+   .from("profiles")
+   .update({status:status})
+   .eq("id",id)
+   .eq("role","student")
+   .select("id,full_name,email,role,status")
+   .maybeSingle();
+
+  if(error){
+   notify("Student update failed: "+error.message,"error");
+   return;
+  }
+
+  if(!data){
+   notify(
+    "No student record was updated. Check the administrator UPDATE policy and student record in Supabase.",
+    "error"
+   );
+   return;
+  }
+
+  notify(
+   (data.full_name||data.email)+" is now "+data.status+"."
+  );
+
+  await loadStudents();
+
+ }catch(error){
+  notify("Unexpected approval error: "+error.message,"error");
+ }finally{
+  buttons.forEach(button=>button.disabled=false);
+ }
 }
+
 $("studentSearch").addEventListener("input",renderStudents);
 
 /* COURSES */
@@ -395,7 +444,10 @@ $("studentSearch").addEventListener("input",renderStudents);
 async function loadCourses(){
  const {data,error}=await db.from("courses").select("*").order("created_at",{ascending:false});
  if(error){notify("Could not load courses: "+error.message,"error");return;}
- courses=data||[];renderCourses();fillCourseOptions();updateStats();
+ courses=data||[];
+ renderCourses();
+ fillCourseOptions();
+ updateStats();
 }
 
 function renderCourses(){
@@ -414,15 +466,20 @@ function fillCourseOptions(){
 }
 
 $("newCourseBtn").onclick=()=>{
- $("courseForm").reset();$("courseId").value="";
+ $("courseForm").reset();
+ $("courseId").value="";
  $("courseFormTitle").textContent="Add New Course";
  $("courseFormCard").classList.remove("hidden");
 };
+
 $("cancelCourseBtn").onclick=()=>$("courseFormCard").classList.add("hidden");
 
 function editCourse(id){
- const c=courses.find(x=>x.id===id);if(!c)return;
- $("courseId").value=c.id;$("courseTitle").value=c.title||"";
+ const c=courses.find(x=>x.id===id);
+ if(!c)return;
+
+ $("courseId").value=c.id;
+ $("courseTitle").value=c.title||"";
  $("courseDescription").value=c.description||"";
  $("courseCategory").value=c.category||"";
  $("courseThumbnail").value=c.thumbnail_url||"";
@@ -433,6 +490,7 @@ function editCourse(id){
 
 $("courseForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const id=$("courseId").value;
  const values={
   title:$("courseTitle").value.trim(),
@@ -441,21 +499,31 @@ $("courseForm").addEventListener("submit",async e=>{
   thumbnail_url:$("courseThumbnail").value.trim()||null,
   is_published:$("coursePublished").checked
  };
+
  $("saveCourseBtn").disabled=true;
+
  const result=id
   ?await db.from("courses").update(values).eq("id",id)
   :await db.from("courses").insert({...values,created_by:currentUser.id});
+
  $("saveCourseBtn").disabled=false;
+
  if(result.error){notify("Course save failed: "+result.error.message,"error");return;}
- $("courseFormCard").classList.add("hidden");$("courseForm").reset();
- notify("Course saved successfully.");await loadCourses();
+
+ $("courseFormCard").classList.add("hidden");
+ $("courseForm").reset();
+ notify("Course saved successfully.");
+ await loadCourses();
 });
 
 async function deleteCourse(id){
  if(!confirm("Delete this course? Existing lessons may prevent deletion."))return;
+
  const {error}=await db.from("courses").delete().eq("id",id);
  if(error){notify("Course deletion failed: "+error.message,"error");return;}
- notify("Course deleted.");await loadCourses();
+
+ notify("Course deleted.");
+ await loadCourses();
 }
 
 /* LESSONS */
@@ -463,7 +531,10 @@ async function deleteCourse(id){
 async function loadLessons(){
  const {data,error}=await db.from("lessons").select("*,courses(title)").order("lesson_order");
  if(error){notify("Could not load lessons: "+error.message,"error");return;}
- lessons=data||[];renderLessons();updateStats();
+
+ lessons=data||[];
+ renderLessons();
+ updateStats();
 }
 
 function renderLessons(){
@@ -479,18 +550,27 @@ function renderLessons(){
 
 $("newLessonBtn").onclick=()=>{
  if(!courses.length){notify("Create a course first.","error");return;}
- $("lessonForm").reset();$("lessonId").value="";$("lessonOrder").value=1;
+
+ $("lessonForm").reset();
+ $("lessonId").value="";
+ $("lessonOrder").value=1;
  $("lessonFormTitle").textContent="Add New Lesson";
  $("lessonFormCard").classList.remove("hidden");
 };
+
 $("cancelLessonBtn").onclick=()=>$("lessonFormCard").classList.add("hidden");
 
 function editLesson(id){
- const l=lessons.find(x=>x.id===id);if(!l)return;
- $("lessonId").value=l.id;$("lessonCourse").value=l.course_id;
- $("lessonTitle").value=l.title||"";$("lessonDescription").value=l.description||"";
+ const l=lessons.find(x=>x.id===id);
+ if(!l)return;
+
+ $("lessonId").value=l.id;
+ $("lessonCourse").value=l.course_id;
+ $("lessonTitle").value=l.title||"";
+ $("lessonDescription").value=l.description||"";
  $("lessonContent").value=l.lesson_content||"";
- $("lessonVideo").value=l.video_url||"";$("lessonFile").value=l.file_url||"";
+ $("lessonVideo").value=l.video_url||"";
+ $("lessonFile").value=l.file_url||"";
  $("lessonOrder").value=l.lesson_order||1;
  $("lessonPublished").checked=!!l.is_published;
  $("lessonFormTitle").textContent="Edit Lesson";
@@ -499,26 +579,42 @@ function editLesson(id){
 
 $("lessonForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const id=$("lessonId").value;
  const values={
-  course_id:$("lessonCourse").value,title:$("lessonTitle").value.trim(),
-  description:$("lessonDescription").value.trim(),lesson_content:$("lessonContent").value,
-  video_url:$("lessonVideo").value.trim()||null,file_url:$("lessonFile").value.trim()||null,
-  lesson_order:Number($("lessonOrder").value)||1,is_published:$("lessonPublished").checked
+  course_id:$("lessonCourse").value,
+  title:$("lessonTitle").value.trim(),
+  description:$("lessonDescription").value.trim(),
+  lesson_content:$("lessonContent").value,
+  video_url:$("lessonVideo").value.trim()||null,
+  file_url:$("lessonFile").value.trim()||null,
+  lesson_order:Number($("lessonOrder").value)||1,
+  is_published:$("lessonPublished").checked
  };
+
  $("saveLessonBtn").disabled=true;
- const result=id?await db.from("lessons").update(values).eq("id",id):await db.from("lessons").insert(values);
+
+ const result=id
+  ?await db.from("lessons").update(values).eq("id",id)
+  :await db.from("lessons").insert(values);
+
  $("saveLessonBtn").disabled=false;
+
  if(result.error){notify("Lesson save failed: "+result.error.message,"error");return;}
+
  $("lessonFormCard").classList.add("hidden");
- notify("Lesson saved successfully.");await loadLessons();
+ notify("Lesson saved successfully.");
+ await loadLessons();
 });
 
 async function deleteLesson(id){
  if(!confirm("Delete this lesson?"))return;
+
  const {error}=await db.from("lessons").delete().eq("id",id);
  if(error){notify("Lesson deletion failed: "+error.message,"error");return;}
- notify("Lesson deleted.");await loadLessons();
+
+ notify("Lesson deleted.");
+ await loadLessons();
 }
 
 /* ATTENDANCE */
@@ -533,38 +629,48 @@ async function loadAttendance(){
  const {data,error}=await db.from("attendance")
   .select("student_id,attendance_date,attendance_status,marked_at,profiles(full_name,email)")
   .order("attendance_date",{ascending:false}).limit(50);
+
  if(error){
   $("attendanceTable").innerHTML='<tr><td colspan="4" class="empty">Attendance could not be loaded. Check table relationships and permissions.</td></tr>';
   return;
  }
+
  $("attendanceTable").innerHTML=data?.length?data.map(a=>`
  <tr><td>${esc(a.profiles?.full_name||a.profiles?.email||a.student_id)}</td>
- <td>${esc(a.attendance_date)}</td><td>${esc(a.attendance_status)}</td>
+ <td>${esc(a.attendance_date)}</td>
+ <td>${esc(a.attendance_status)}</td>
  <td>${esc(a.marked_at?new Date(a.marked_at).toLocaleString():"—")}</td></tr>`
  ).join(""):'<tr><td colspan="4" class="empty">No attendance records yet.</td></tr>';
 }
 
 $("attendanceForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const values={
   student_id:$("attendanceStudent").value,
   attendance_date:$("attendanceDate").value,
   attendance_status:$("attendanceStatus").value,
   marked_by:currentUser.id
  };
+
  $("saveAttendanceBtn").disabled=true;
  const {error}=await db.from("attendance").insert(values);
  $("saveAttendanceBtn").disabled=false;
+
  if(error){notify("Attendance could not be saved: "+error.message,"error");return;}
- notify("Attendance recorded.");await loadAttendance();
+
+ notify("Attendance recorded.");
+ await loadAttendance();
 });
 
 /* PAYMENT SETTINGS */
 
 async function loadPaymentSettings(){
  const {data,error}=await db.from("nexus_payment_settings").select("*").eq("id",1).maybeSingle();
+
  if(error){notify("Payment settings could not be loaded: "+error.message,"error");return;}
  if(!data)return;
+
  $("bankName").value=data.bank_name||"";
  $("accountHolder").value=data.account_holder||"";
  $("accountNumber").value=data.account_number||"";
@@ -576,8 +682,10 @@ async function loadPaymentSettings(){
 
 $("paymentForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const values={
-  id:1,bank_name:$("bankName").value.trim(),
+  id:1,
+  bank_name:$("bankName").value.trim(),
   account_holder:$("accountHolder").value.trim(),
   account_number:$("accountNumber").value.trim(),
   currency:$("currency").value.trim()||"ETB",
@@ -586,10 +694,15 @@ $("paymentForm").addEventListener("submit",async e=>{
   payment_instructions:$("paymentInstructions").value.trim(),
   updated_at:new Date().toISOString()
  };
+
  $("savePaymentBtn").disabled=true;
+
  const {error}=await db.from("nexus_payment_settings").upsert(values,{onConflict:"id"});
+
  $("savePaymentBtn").disabled=false;
+
  if(error){notify("Payment settings could not be saved: "+error.message,"error");return;}
+
  notify("Payment settings saved successfully.");
 });
 
@@ -598,25 +711,37 @@ $("paymentForm").addEventListener("submit",async e=>{
 async function loadPortalSettings(){
  const {data,error}=await db.from("portal_settings")
   .select("telegram_channel_url,telegram_group_url").eq("id",1).maybeSingle();
+
  if(error){notify("Portal settings could not be loaded: "+error.message,"error");return;}
+
  $("telegramChannel").value=data?.telegram_channel_url||DEFAULT_CHANNEL;
  $("telegramGroup").value=data?.telegram_group_url||DEFAULT_GROUP;
 }
 
 $("portalForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const channel=$("telegramChannel").value.trim();
  const group=$("telegramGroup").value.trim();
+
  if(!validTelegramUrl(channel)||!validTelegramUrl(group)){
-  notify("Please enter valid Telegram links beginning with https://t.me/","error");return;
+  notify("Please enter valid Telegram links beginning with https://t.me/","error");
+  return;
  }
+
  $("savePortalBtn").disabled=true;
+
  const {error}=await db.from("portal_settings").upsert({
-  id:1,telegram_channel_url:channel,telegram_group_url:group,
+  id:1,
+  telegram_channel_url:channel,
+  telegram_group_url:group,
   updated_at:new Date().toISOString()
  },{onConflict:"id"});
+
  $("savePortalBtn").disabled=false;
+
  if(error){notify("Portal settings could not be saved: "+error.message,"error");return;}
+
  notify("Telegram portal links saved successfully.");
 });
 
@@ -624,12 +749,15 @@ $("portalForm").addEventListener("submit",async e=>{
 
 async function loadAnnouncements(){
  const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
+
  if(error){
   $("announcementsTable").innerHTML='<tr><td colspan="4" class="empty">Could not load announcements.</td></tr>';
   notify("Announcements could not be loaded: "+error.message,"error");
   return;
  }
- announcements=data||[];renderAnnouncements();
+
+ announcements=data||[];
+ renderAnnouncements();
 }
 
 function renderAnnouncements(){
@@ -646,7 +774,8 @@ function renderAnnouncements(){
 }
 
 $("newAnnouncementBtn").onclick=()=>{
- $("announcementForm").reset();$("announcementId").value="";
+ $("announcementForm").reset();
+ $("announcementId").value="";
  $("announcementPublished").checked=false;
  $("announcementFormTitle").textContent="Create Announcement";
  $("announcementFormCard").classList.remove("hidden");
@@ -655,7 +784,9 @@ $("newAnnouncementBtn").onclick=()=>{
 $("cancelAnnouncementBtn").onclick=()=>$("announcementFormCard").classList.add("hidden");
 
 function editAnnouncement(id){
- const a=announcements.find(x=>x.id===id);if(!a)return;
+ const a=announcements.find(x=>x.id===id);
+ if(!a)return;
+
  $("announcementId").value=a.id;
  $("announcementTitle").value=a.title||"";
  $("announcementMessage").value=a.message||"";
@@ -666,6 +797,7 @@ function editAnnouncement(id){
 
 $("announcementForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const id=$("announcementId").value;
  const values={
   title:$("announcementTitle").value.trim(),
@@ -673,33 +805,51 @@ $("announcementForm").addEventListener("submit",async e=>{
   is_published:$("announcementPublished").checked,
   updated_at:new Date().toISOString()
  };
- if(!values.title||!values.message){notify("Enter an announcement title and message.","error");return;}
+
+ if(!values.title||!values.message){
+  notify("Enter an announcement title and message.","error");
+  return;
+ }
+
  $("saveAnnouncementBtn").disabled=true;
+
  const result=id
   ?await db.from("announcements").update(values).eq("id",id)
   :await db.from("announcements").insert(values);
+
  $("saveAnnouncementBtn").disabled=false;
+
  if(result.error){notify("Announcement could not be saved: "+result.error.message,"error");return;}
+
  $("announcementFormCard").classList.add("hidden");
  $("announcementForm").reset();
- notify("Announcement saved successfully.");await loadAnnouncements();
+ notify("Announcement saved successfully.");
+ await loadAnnouncements();
 });
 
 async function toggleAnnouncement(id){
- const a=announcements.find(x=>x.id===id);if(!a)return;
+ const a=announcements.find(x=>x.id===id);
+ if(!a)return;
+
  const {error}=await db.from("announcements").update({
-  is_published:!a.is_published,updated_at:new Date().toISOString()
+  is_published:!a.is_published,
+  updated_at:new Date().toISOString()
  }).eq("id",id);
+
  if(error){notify("Announcement status could not be changed: "+error.message,"error");return;}
+
  notify(a.is_published?"Announcement unpublished.":"Announcement published.");
  await loadAnnouncements();
 }
 
 async function deleteAnnouncement(id){
  if(!confirm("Are you sure you want to delete this announcement?"))return;
+
  const {error}=await db.from("announcements").delete().eq("id",id);
  if(error){notify("Announcement could not be deleted: "+error.message,"error");return;}
- notify("Announcement deleted.");await loadAnnouncements();
+
+ notify("Announcement deleted.");
+ await loadAnnouncements();
 }
 
 /* DASHBOARD NAVIGATION */
@@ -715,6 +865,7 @@ document.querySelectorAll(".nav button[data-panel]").forEach(button=>{
  button.addEventListener("click",()=>{
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+
   button.classList.add("active");
   $(button.dataset.panel).classList.add("active");
   $("notice").className="notice";
