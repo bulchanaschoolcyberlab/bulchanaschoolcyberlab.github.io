@@ -69,7 +69,7 @@ textarea{min-height:90px;resize:vertical}
 .notice.error{display:block;background:#fff0f0;color:#b52c2c}
 .notice.success{display:block;background:#e8f7ef;color:#147447}
 .empty{padding:25px;text-align:center;color:#8290a2;font-size:13px}
-.search{max-width:300px}
+.search{max-width:350px}
 .hidden{display:none!important}
 #loading{padding:70px 20px;text-align:center;color:#718096}
 .helper{font-size:12px;color:#718096;line-height:1.7;margin-bottom:17px}
@@ -145,11 +145,18 @@ textarea{min-height:90px;resize:vertical}
 <section class="panel" id="students">
  <div class="section-head">
   <h2>Student Management</h2>
-  <input class="search" id="studentSearch" placeholder="Search students...">
+  <input class="search" id="studentSearch" placeholder="Search by name, email or phone number...">
  </div>
  <div class="card"><div class="table-wrap">
-  <table><thead><tr><th>Full Name</th><th>Email</th><th>English Level</th><th>Status</th><th>Actions</th></tr></thead>
-  <tbody id="studentsTable"><tr><td colspan="5">Loading students...</td></tr></tbody></table>
+  <table><thead><tr>
+   <th>Full Name</th>
+   <th>Email</th>
+   <th>Phone Number</th>
+   <th>English Level</th>
+   <th>Status</th>
+   <th>Actions</th>
+  </tr></thead>
+  <tbody id="studentsTable"><tr><td colspan="6">Loading students...</td></tr></tbody></table>
  </div></div>
 </section>
 
@@ -357,7 +364,7 @@ async function refreshAll(){
 
 async function loadStudents(){
  const {data,error}=await db.from("profiles")
-  .select("id,full_name,email,role,status,english_level")
+  .select("id,full_name,email,phone_number,role,status,english_level")
   .eq("role","student").order("full_name");
 
  if(error){
@@ -372,26 +379,30 @@ async function loadStudents(){
 }
 
 function renderStudents(){
- const search=$("studentSearch").value.toLowerCase();
+ const search=$("studentSearch").value.trim().toLowerCase();
 
  const filtered=students.filter(s=>
   (s.full_name||"").toLowerCase().includes(search)||
-  (s.email||"").toLowerCase().includes(search));
+  (s.email||"").toLowerCase().includes(search)||
+  (s.phone_number||"").toLowerCase().includes(search)||
+  (s.english_level||"").toLowerCase().includes(search)||
+  (s.status||"").toLowerCase().includes(search));
 
  $("studentsTable").innerHTML=filtered.length?filtered.map(s=>{
   const status=(s.status||"pending").toLowerCase();
   const badge=status==="approved"?"approved":status==="rejected"?"rejected":"pending";
 
   return `<tr>
-   <td>${esc(s.full_name)}</td>
-   <td>${esc(s.email)}</td>
+   <td>${esc(s.full_name||"Not provided")}</td>
+   <td>${esc(s.email||"Not provided")}</td>
+   <td>${esc(s.phone_number||"Not provided")}</td>
    <td>${esc(s.english_level||"Not set")}</td>
    <td><span class="badge ${badge}">${esc(s.status||"Pending")}</span></td>
    <td><div class="actions">
     <button class="btn small success" onclick="changeStudentStatus('${s.id}','approved')">Approve</button>
     <button class="btn small danger" onclick="changeStudentStatus('${s.id}','rejected')">Reject</button>
    </div></td></tr>`;
- }).join(""):'<tr><td colspan="5" class="empty">No students found.</td></tr>';
+ }).join(""):'<tr><td colspan="6" class="empty">No students found.</td></tr>';
 }
 
 /* VERIFIED STUDENT APPROVAL */
